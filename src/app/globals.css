@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+:root {
+  --background: #141312;
+  --foreground: #faf7f2;
+  --surface: rgba(28, 26, 24, 0.8);
+  --terracotta: #f08046;
+  --gold: #e2c48d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #141312;
+  color: #faf7f2;
+}
+
+body {
+  background-color: #141312;
+  color: #faf7f2;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Smooth infinite marquee sliders (pause cleanly on hover/focus) */
+@keyframes kalasetu-marquee-vertical {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes kalasetu-marquee-horizontal {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-vertical {
+  animation: kalasetu-marquee-vertical 34s linear infinite;
+}
+
+.animate-marquee-horizontal {
+  animation: kalasetu-marquee-horizontal 38s linear infinite;
+}
+
+.marquee-pause-on-hover:hover .animate-marquee-vertical,
+.marquee-pause-on-hover:focus-within .animate-marquee-vertical,
+.marquee-pause-on-hover:hover .animate-marquee-horizontal,
+.marquee-pause-on-hover:focus-within .animate-marquee-horizontal {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-vertical,
+  .animate-marquee-horizontal {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141312;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(226, 196, 141, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(240, 128, 70, 0.5);
+}
+
+/* Outdoor High-Contrast Light Mode (removes dark-mode effects so every surface & text is crisp) */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #f8f3ea !important;
+  color: #181410 !important;
+}
+
+html[data-theme="light"] ::selection {
+  background-color: rgba(240, 128, 70, 0.3) !important;
+  color: #181410 !important;
+}
+
+/* Dark solid & translucent surface overrides */
+html[data-theme="light"] [class*="bg-[#141312]"],
+html[data-theme="light"] [class*="bg-[#1c1a18]"],
+html[data-theme="light"] [class*="bg-[#231412]"],
+html[data-theme="light"] [class*="bg-[#1f1a16]"] {
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 26px rgba(45, 32, 18, 0.08);
+}
+
+html[data-theme="light"] [class*="bg-[#11100f]"] {
+  background-color: #f6f1e7 !important;
+}
+
+/* Modal backdrops softened for daylight theme */
+html[data-theme="light"] [class*="bg-black/75"] {
+  background-color: rgba(38, 28, 20, 0.42) !important;
+}
+
+html[data-theme="light"] [class*="bg-black/55"] {
+  background-color: rgba(248, 243, 234, 0.1) !important;
+}
+
+/* Dark Tailwind v4 gradient stop overrides (prevents dark bands in Publish Bar, Price Box, Guest Banner, Shop Card overlays & Slider fades) */
+html[data-theme="light"] [class*="from-[#141312]"] {
+  --tw-gradient-from: rgba(255, 253, 249, 0.96) !important;
+}
+html[data-theme="light"] [class*="via-[#141312]"] {
+  --tw-gradient-via: rgba(255, 252, 246, 0.88) !important;
+}
+html[data-theme="light"] [class*="to-[#141312]"] {
+  --tw-gradient-to: rgba(255, 253, 249, 0.95) !important;
+}
+html[data-theme="light"] [class*="from-[#1c1a18]"] {
+  --tw-gradient-from: rgba(255, 255, 255, 0.98) !important;
+}
+html[data-theme="light"] [class*="via-[#1c1a18]"] {
+  --tw-gradient-via: rgba(255, 252, 246, 0.95) !important;
+}
+html[data-theme="light"] [class*="to-[#1c1a18]"] {
+  --tw-gradient-to: rgba(255, 255, 255, 0.96) !important;
+}
+html[data-theme="light"] [class*="from-[#1f1a16]"] {
+  --tw-gradient-from: rgba(248, 241, 229, 0.98) !important;
+}
+html[data-theme="light"] [class*="to-[#1f1a16]"] {
+  --tw-gradient-to: rgba(244, 235, 219, 0.96) !important;
+}
+
+html[data-theme="light"] header {
+  background-color: rgba(255, 252, 245, 0.96) !important;
+  border-color: rgba(45, 32, 18, 0.16) !important;
+}
+
+/* Text color contrast overrides across dark-authored utilities */
+html[data-theme="light"] [class*="text-[#faf7f2]"] {
+  color: #181410 !important;
+}
+html[data-theme="light"] [class*="text-[#faf7f2]/85"],
+html[data-theme="light"] [class*="text-[#faf7f2]/80"],
+html[data-theme="light"] [class*="text-[#faf7f2]/75"] {
+  color: #362c22 !important;
+}
+html[data-theme="light"] [class*="text-[#faf7f2]/70"],
+html[data-theme="light"] [class*="text-[#faf7f2]/65"],
+html[data-theme="light"] [class*="text-[#faf7f2]/60"] {
+  color: #4f4337 !important;
+}
+html[data-theme="light"] [class*="text-[#faf7f2]/55"],
+html[data-theme="light"] [class*="text-[#faf7f2]/45"],
+html[data-theme="light"] [class*="text-[#faf7f2]/40"],
+html[data-theme="light"] [class*="text-[#faf7f2]/35"] {
+  color: #635648 !important;
+}
+
+html[data-theme="light"] [class*="text-[#e2c48d]"] {
+  color: #7a5210 !important;
+}
+
+html[data-theme="light"] [class*="text-[#f08046]"] {
+  color: #b54012 !important;
+}
+
+html[data-theme="light"] [class*="text-[#b8f7cd]"] {
+  color: #0b5d31 !important;
+}
+
+html[data-theme="light"] [class*="text-emerald-400"],
+html[data-theme="light"] [class*="text-emerald-300"],
+html[data-theme="light"] [class*="text-emerald-200"],
+html[data-theme="light"] [class*="text-emerald-100"] {
+  color: #0b6b43 !important;
+}
+
+html[data-theme="light"] [class*="bg-emerald-500/25"],
+html[data-theme="light"] [class*="bg-emerald-500/20"],
+html[data-theme="light"] [class*="bg-emerald-500/15"],
+html[data-theme="light"] [class*="bg-emerald-500/10"] {
+  background-color: rgba(232, 248, 240, 0.94) !important;
+}
+
+html[data-theme="light"] [class*="text-amber-400"],
+html[data-theme="light"] [class*="text-amber-300"],
+html[data-theme="light"] [class*="text-amber-200"],
+html[data-theme="light"] [class*="text-amber-100"] {
+  color: #8a4b00 !important;
+}
+
+html[data-theme="light"] [class*="bg-amber-500/15"],
+html[data-theme="light"] [class*="bg-amber-500/10"] {
+  background-color: rgba(255, 244, 224, 0.94) !important;
+}
+
+html[data-theme="light"] [class*="text-red-300"],
+html[data-theme="light"] [class*="text-red-200"],
+html[data-theme="light"] [class*="text-red-100"] {
+  color: #a61b1b !important;
+}
+
+html[data-theme="light"] [class*="bg-red-500/25"],
+html[data-theme="light"] [class*="bg-red-500/15"],
+html[data-theme="light"] [class*="bg-red-500/10"] {
+  background-color: rgba(254, 238, 238, 0.94) !important;
+}
+
+html[data-theme="light"] [class*="bg-[#25D366]/20"],
+html[data-theme="light"] [class*="bg-[#25D366]/15"] {
+  background-color: rgba(226, 249, 236, 0.96) !important;
+  border-color: rgba(18, 140, 74, 0.45) !important;
+}
+
+html[data-theme="light"] [class*="text-white/35"] {
+  color: #8a7c6c !important;
+}
+
+/* Preserve crisp white text on solid dark/red action buttons & badges */
+html[data-theme="light"] [class*="bg-red-500/85"],
+html[data-theme="light"] [class*="from-red-500"],
+html[data-theme="light"] [class*="hover:bg-red-500"]:hover {
+  color: #ffffff !important;
+}
+
+/* Borders, dividers, and subtle tints */
+html[data-theme="light"] [class*="border-white/10"],
+html[data-theme="light"] [class*="border-white/12"],
+html[data-theme="light"] [class*="border-white/15"],
+html[data-theme="light"] [class*="border-white/30"],
+html[data-theme="light"] [class*="border-[#e2c48d]/15"],
+html[data-theme="light"] [class*="border-[#e2c48d]/20"],
+html[data-theme="light"] [class*="border-[#e2c48d]/25"],
+html[data-theme="light"] [class*="border-[#e2c48d]/30"],
+html[data-theme="light"] [class*="border-[#e2c48d]/35"],
+html[data-theme="light"] [class*="border-[#e2c48d]/40"],
+html[data-theme="light"] [class*="border-[#e2c48d]/45"] {
+  border-color: rgba(45, 32, 18, 0.2) !important;
+}
+
+html[data-theme="light"] [class*="divide-white/10"] > :not(:first-child) {
+  border-color: rgba(45, 32, 18, 0.14) !important;
+}
+
+html[data-theme="light"] [class*="from-[#f08046]"][class*="to-[#e2c48d]"] {
+  color: #141312 !important;
+}
+
+html[data-theme="light"] [class*="bg-white/5"],
+html[data-theme="light"] [class*="bg-white/10"],
+html[data-theme="light"] [class*="bg-white/15"] {
+  background-color: rgba(45, 32, 18, 0.08) !important;
+}
+
+/* Chart SVG lines, dots, gradient tails & labels */
+html[data-theme="light"] svg line[stroke="rgba(255,255,255,0.08)"] {
+  stroke: rgba(45, 32, 18, 0.16) !important;
+}
+html[data-theme="light"] svg circle[stroke="#141312"] {
+  stroke: #ffffff !important;
+}
+html[data-theme="light"] svg stop[stop-color="#141312"] {
+  stop-color: #f8f3ea !important;
+}
+html[data-theme="light"] svg text {
+  fill: #3d3124 !important;
+}
+
+/* Inputs, selects, textareas & readable placeholders */
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  color: #181410 !important;
+  background-color: #fffdf9 !important;
+  border-color: rgba(45, 32, 18, 0.24) !important;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #6b5d4f !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] input[type="range"] {
+  background-color: rgba(45, 32, 18, 0.16) !important;
+}
+
+html[data-theme="light"] option {
+  color: #181410 !important;
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f2ebe0;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(122, 82, 16, 0.35);
+}
