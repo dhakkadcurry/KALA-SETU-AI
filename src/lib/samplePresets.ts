@@ -17,6 +17,22 @@ export const SAMPLE_CRAFT_PRESETS: SampleCraftPreset[] = [
     giTagLabel: "GI-Tag Eligible · Kutch Shawl",
     careInstructions:
       "Dry clean recommended or gently hand wash separately in cold water using mild reetha/pH-neutral soap. Dry flat in shade to protect natural Kala cotton fibers and botanical dyes.",
+    careInstructionsByLanguage: {
+      en: "Dry clean recommended or gently hand wash separately in cold water using mild reetha/pH-neutral soap. Dry flat in shade to protect natural Kala cotton fibers and botanical dyes.",
+      hi: "ड्राई क्लीन बेहतर है या हल्के रीठा साबुन से ठंडे पानी में अलग से हाथ से धोएं। प्राकृतिक काला-कॉटन व रंगों की सुरक्षा के लिए छाया में सुखाएं।",
+      bn: "ড্রাই ক্লিন করানো ভালো অথবা ঠান্ডা জলে হালকা সাবানে আলাদাভাবে ধুয়ে ছায়ায় শুকান।",
+      mr: "ड्राय क्लीन उत्तम किंवा थंड पाण्यात सौम्य साबणाने वेगळे धुऊन सावलीत वाळवा.",
+      ta: "டிரை கிளீன் பரிந்துரைக்கப்படுகிறது அல்லது குளிர்ந்த நீரில் மென்மையாகத் துவைத்து நிழலில் உலர்த்தவும்.",
+      gu: "ડ્રાય ક્લીન શ્રેષ્ઠ છે અથવા ઠંડા પાણીમાં હળવા અરીઠા સાબુથી અલગથી ધોઈ છાંયડામાં સુકવો.",
+    },
+    giTagLabelByLanguage: {
+      en: "GI-Tag Eligible · Kutch Shawl",
+      hi: "GI-टैग योग्य · कच्छी शॉल",
+      bn: "GI-ট্যাগ যোগ্য · কচ্ছি শাল",
+      mr: "GI-टॅग पात्र · कच्छी शाल",
+      ta: "GI-குறிச்சொல் தகுதி · கட்சி சால்வை",
+      gu: "GI-ટેગ પાત્ર · કચ્છી શાલ",
+    },
     transcripts: {
       hi: "यह भुजोडी की हाथ से बुनी काला-कॉटन शॉल है। इसे पिट लूम पर प्राकृतिक रंगों और एक्स्ट्रा-वेफ्ट बॉर्डर के साथ बनाने में मुझे 14 घंटे लगे। स्थानीय व्यापारी इसके ₹1,200 देते हैं।",
       gu: "આ ભુજોડીની હાથે વણેલી કાલા-કોટન શાલ છે. કુદરતી રંગો અને એક્સ્ટ્રા-વેફ્ટ બોર્ડર સાથે ખાડા-શાળ પર વણવામાં મને ૧૪ કલાક લાગ્યા. સ્થાનિક વેપારી ₹૧,૨૦૦ આપે છે.",
@@ -362,6 +378,24 @@ export function buildGroundedDemoListing(params: {
     gu: `તમારી હસ્તકલાની યાદી તૈયાર છે! કાચા માલના ₹${pricing.materialCost} અને ${laborHours} કલાકની મહેનત મુજબ યોગ્ય કિંમત ₹${pricing.recommendedFloor} હોવી જોઈએ — જે સ્થાનિક ભાવ ₹${pricing.localFairPrice} કરતાં ${pricing.upliftPercent}% વધુ છે.`,
   };
 
+  const aiReviewByLanguage: Record<SupportedLanguage, string> = {
+    en: `AI Review: Verified ${benchmark.category} craftsmanship from ${sample?.cluster ?? benchmark.cluster} (${laborHours} hrs handwork). Fair price ₹${pricing.recommendedFloor} provides +${pricing.upliftPercent}% uplift over typical middleman payout (₹${pricing.localFairPrice}).`,
+    hi: `AI समीक्षा: ${sample?.cluster ?? benchmark.cluster} की सत्यापित ${benchmark.category} कारीगरी (${laborHours} घंटे का श्रम)। ₹${pricing.recommendedFloor} की उचित कीमत बिचौलिया दर (₹${pricing.localFairPrice}) से +${pricing.upliftPercent}% अधिक है।`,
+    bn: `AI পর্যালোচনা: ${sample?.cluster ?? benchmark.cluster}-এর যাচাইকৃত হস্তশিল্প (${laborHours} ঘণ্টার শ্রম)। ₹${pricing.recommendedFloor} ন্যায্য মূল্য স্থানীয় দামের (₹${pricing.localFairPrice}) চেয়ে +${pricing.upliftPercent}% বেশি।`,
+    mr: `AI आढावा: ${sample?.cluster ?? benchmark.cluster} ची प्रमाणित हस्तकला (${laborHours} तासांचे कौशल्य). ₹${pricing.recommendedFloor} ही योग्य किंमत स्थानिक दरापेक्षा (₹${pricing.localFairPrice}) +${pricing.upliftPercent}% जास्त आहे.`,
+    ta: `AI மதிப்பாய்வு: ${sample?.cluster ?? benchmark.cluster} சரிபார்க்கப்பட்ட கைவினை (${laborHours} மணி உழைப்பு). ₹${pricing.recommendedFloor} நியாய விலை உள்ளூர் விலையை (₹${pricing.localFairPrice}) விட +${pricing.upliftPercent}% அதிகம்.`,
+    gu: `AI સમીક્ષા: ${sample?.cluster ?? benchmark.cluster} ની ચકાસાયેલ હસ્તકલા (${laborHours} કલાકની મહેનત). ₹${pricing.recommendedFloor} ની યોગ્ય કિંમત સ્થાનિક વચેટિયા દર (₹${pricing.localFairPrice}) કરતા +${pricing.upliftPercent}% વધુ છે.`,
+  };
+
+  const seasonalTipByLang: Record<SupportedLanguage, string> = {
+    en: benchmark.seasonalDemandTip,
+    hi: `${benchmark.cluster} के कारीगरों की मांग त्योहार व गिफ्टिंग सीज़न में अधिक रहती है — 92% सीधा भुगतान व सुरक्षित पैकेजिंग जोड़ें।`,
+    bn: `${benchmark.cluster}-এর হস্তশিল্পের চাহিদা উৎসব ও উপহারের মৌসুমে বেশি — পরিবেশবান্ধব প্যাকেজিংয়ে বিক্রি বাড়বে।`,
+    mr: `${benchmark.cluster} च्या हस्तकलेला सण आणि भेटवस्तूंच्या काळात जास्त मागणी असते — थेट पॅकेजिंगसह विक्री वाढवा.`,
+    ta: `${benchmark.cluster} கைவினைகளுக்கு பண்டிகை மற்றும் பரிசுக் காலங்களில் அதிக தேவை உள்ளது — நேரடி பேக்கிங் விற்பனையை உயர்த்தும்.`,
+    gu: `${benchmark.cluster} ની હસ્તકલાની માંગ તહેવાર અને ગિફ્ટિંગ સીઝનમાં વધુ રહે છે — સુરક્ષિત પેકેજિંગ સાથે વેચાણ વધશે.`,
+  };
+
   const baseListing: GeneratedListing = {
     id: params.id,
     createdAt: params.createdAt ?? "2026-12-01T10:00:00.000Z",
@@ -374,9 +408,33 @@ export function buildGroundedDemoListing(params: {
     estimatedLaborHours: laborHours,
     localPriceMentioned: pricing.localFairPrice,
     craftStory: copy.story,
-    careInstructions: sample?.careInstructions ?? copy.careInstructions,
+    aiReview: aiReviewByLanguage[lang] ?? aiReviewByLanguage.en,
+    aiReviewByLanguage,
+    careInstructions:
+      sample?.careInstructionsByLanguage?.[lang] ??
+      sample?.careInstructions ??
+      copy.careInstructions,
+    careInstructionsByLanguage: sample?.careInstructionsByLanguage ?? {
+      en: copy.careInstructions,
+      hi: "सॉफ्ट सूखे कपड़े से हल्के हाथों साफ करें और नमी से बचाकर रखें।",
+      bn: "নরম শুকনো কাপড় দিয়ে হালকাভাবে মুছে আর্দ্রতা থেকে দূরে রাখুন।",
+      mr: "मऊ कोरड्या कापडाने हळुवार पुसा आणि ओलाव्यापासून दूर ठेवा.",
+      ta: "மென்மையான உலர்ந்த துணியால் துடைத்து ஈரப்பதத்திலிருந்து விலக்கி வைக்கவும்.",
+      gu: "નરમ સૂકા કપડાથી હળવે હાથે સાફ કરો અને ભેજથી દૂર રાખો.",
+    },
     giTagEligible: sample?.giTagEligible ?? copy.giTagEligible,
-    giTagLabel: sample?.giTagLabel ?? copy.giTagLabel,
+    giTagLabel:
+      sample?.giTagLabelByLanguage?.[lang] ??
+      sample?.giTagLabel ??
+      copy.giTagLabel,
+    giTagLabelByLanguage: sample?.giTagLabelByLanguage ?? {
+      en: copy.giTagLabel,
+      hi: `GI-टैग क्लस्टर · ${benchmark.cluster.split(",")[0]}`,
+      bn: `GI-ট্যাগ ক্লাস্টার · ${benchmark.cluster.split(",")[0]}`,
+      mr: `GI-टॅग क्लस्टर · ${benchmark.cluster.split(",")[0]}`,
+      ta: `GI-குறிச்சொல் தொகுப்பு · ${benchmark.cluster.split(",")[0]}`,
+      gu: `GI-ટેગ પાત્ર · ${benchmark.cluster.split(",")[0]}`,
+    },
     craftTechnique: sample?.craftTechnique ?? copy.craftTechnique,
     seoTags: copy.tags,
     translations: {
@@ -403,8 +461,20 @@ export function buildGroundedDemoListing(params: {
         gu: { title: copy.regionalTitle.gu, description: copy.regionalDesc.gu },
       },
     },
-    pricing,
+    pricing: {
+      ...pricing,
+      seasonalPeakByLanguage: {
+        en: pricing.seasonalPeak,
+        hi: "त्योहारी व सर्दी का मौसम (अक्टूबर–फ़रवरी)",
+        bn: "উৎসব ও শীতের মৌসুম (অক্টোবর–ফেব্রুয়ারি)",
+        mr: "सण आणि हिवाळी हंगाम (ऑक्टोबर–फेब्रुवारी)",
+        ta: "பண்டிகை & குளிர்காலம் (அக்டோபர்–பிப்ரவரி)",
+        gu: "તહેવાર અને શિયાળાની સીઝન (ઓક્ટો–ફેબ્રુ)",
+      },
+      seasonalDemandTipByLanguage: seasonalTipByLang,
+    },
     voiceSummaryScript: voiceScriptMap[lang] ?? voiceScriptMap.hi,
+    voiceSummaryByLanguage: voiceScriptMap,
     voiceTranscript:
       params.textNote ||
       (sample ? sample.transcripts[lang] : undefined) ||

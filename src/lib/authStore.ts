@@ -1415,7 +1415,14 @@ export function updateSellerStoreDetails(
     workPieceName: patch.workPieceName?.trim() || seller.workPieceName,
     phone: patch.phone?.trim() || seller.phone,
     upiId: patch.upiId !== undefined ? patch.upiId.trim() : seller.upiId,
-    location: patch.location?.trim() || seller.location,
+    city: patch.city !== undefined ? patch.city.trim() : seller.city,
+    state: patch.state !== undefined ? patch.state.trim() : seller.state,
+    location:
+      patch.location?.trim() ||
+      [patch.city?.trim() || seller.city, patch.state?.trim() || seller.state]
+        .filter(Boolean)
+        .join(", ") ||
+      seller.location,
     shopPhoto: patch.shopPhoto || seller.shopPhoto,
     workplacePhoto: patch.workplacePhoto || seller.workplacePhoto,
   };
@@ -1431,6 +1438,8 @@ export function updateSellerStoreDetails(
         workPieceName: updatedSeller.workPieceName,
         phone: updatedSeller.phone,
         upiId: updatedSeller.upiId,
+        city: updatedSeller.city,
+        state: updatedSeller.state,
         location: updatedSeller.location,
         shopPhoto: updatedSeller.shopPhoto,
         workplacePhoto: updatedSeller.workplacePhoto,

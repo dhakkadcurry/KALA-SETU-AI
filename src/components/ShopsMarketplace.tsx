@@ -71,6 +71,12 @@ function getLocalizedShopContent(
   shop: ShopListing,
   language: SupportedLanguage
 ) {
+  const aiReviewFallback =
+    shop.aiReviewByLanguage?.[language] ??
+    shop.aiReview ??
+    shop.localizedMeta?.en?.aiReview ??
+    "";
+
   if (shop.localizedMeta?.[language]) {
     const meta = shop.localizedMeta[language];
     return {
@@ -78,7 +84,11 @@ function getLocalizedShopContent(
       description: meta.description,
       artisanName: meta.artisanName,
       stateLocation: meta.stateLocation,
-      seasonalTip: meta.seasonalTip,
+      seasonalTip:
+        meta.seasonalTip ??
+        shop.pricing.seasonalDemandTipByLanguage?.[language] ??
+        shop.pricing.seasonalDemandTip,
+      aiReview: meta.aiReview ?? aiReviewFallback,
     };
   }
 
@@ -98,7 +108,10 @@ function getLocalizedShopContent(
     description: fallbackBlock.description || shop.craftStory,
     artisanName: shop.artisanName,
     stateLocation: shop.stateLocation || shop.cluster,
-    seasonalTip: shop.pricing.seasonalDemandTip,
+    seasonalTip:
+      shop.pricing.seasonalDemandTipByLanguage?.[language] ??
+      shop.pricing.seasonalDemandTip,
+    aiReview: aiReviewFallback,
   };
 }
 
@@ -1351,6 +1364,21 @@ export default function ShopsMarketplace({
                   collapsible
                   defaultOpen
                 />
+
+                {selectedShopCopy.aiReview && (
+                  <div
+                    data-testid="ai-review-card"
+                    className="rounded-2xl border border-[#e2c48d]/30 bg-gradient-to-br from-[#f08046]/12 via-[#141312]/90 to-[#e2c48d]/10 p-4 space-y-2"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e2c48d]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#f08046] shrink-0" />
+                      <span>{t.shops.aiReviewHeading}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#faf7f2]/88">
+                      {selectedShopCopy.aiReview}
+                    </p>
+                  </div>
+                )}
 
                 <DirectOrderTrustStrip compact />
 

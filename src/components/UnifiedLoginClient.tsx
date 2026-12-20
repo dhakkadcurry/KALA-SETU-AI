@@ -99,29 +99,21 @@ export default function UnifiedLoginClient({
   const [buyerAddress, setBuyerAddress] = useState("");
   const [buyerState, setBuyerState] = useState("");
 
-  // Register Seller state
-  const [sellerFullName, setSellerFullName] = useState(
-    existingSeller?.fullName ?? ""
-  );
-  const [sellerEmail, setSellerEmail] = useState(existingSeller?.email ?? "");
-  const [sellerPassword, setSellerPassword] = useState(
-    existingSeller?.password ?? ""
-  );
-  const [storeName, setStoreName] = useState(existingSeller?.storeName ?? "");
-  const [workPieceName, setWorkPieceName] = useState(
-    existingSeller?.workPieceName ?? ""
-  );
-  const [sellerPhone, setSellerPhone] = useState(existingSeller?.phone ?? "");
-  const [sellerUpi, setSellerUpi] = useState(existingSeller?.upiId ?? "");
+  // Register Seller state — explicit, blank-by-default location inputs (no guessing/defaults)
+  const [sellerFullName, setSellerFullName] = useState("");
+  const [sellerEmail, setSellerEmail] = useState("");
+  const [sellerPassword, setSellerPassword] = useState("");
+  const [storeName, setStoreName] = useState("");
+  const [workPieceName, setWorkPieceName] = useState("");
+  const [sellerCity, setSellerCity] = useState("");
+  const [sellerState, setSellerState] = useState("");
+  const [sellerPhone, setSellerPhone] = useState("");
+  const [sellerUpi, setSellerUpi] = useState("");
   const [aadhaarRaw, setAadhaarRaw] = useState("");
 
-  const [shopPhoto, setShopPhoto] = useState(existingSeller?.shopPhoto ?? "");
-  const [workplacePhoto, setWorkplacePhoto] = useState(
-    existingSeller?.workplacePhoto ?? ""
-  );
-  const [workPiecePhotos, setWorkPiecePhotos] = useState<string[]>(
-    existingSeller?.workPiecePhotos ?? []
-  );
+  const [shopPhoto, setShopPhoto] = useState("");
+  const [workplacePhoto, setWorkplacePhoto] = useState("");
+  const [workPiecePhotos, setWorkPiecePhotos] = useState<string[]>([]);
 
   const [uploadingField, setUploadingField] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -252,6 +244,11 @@ export default function UnifiedLoginClient({
       return;
     }
 
+    if (!sellerCity.trim() || !sellerState.trim()) {
+      setErrorMsg(t.sellerLogin.validationLocation);
+      return;
+    }
+
     if (!aadhaarInfo.valid) {
       setErrorMsg(t.sellerLogin.validationAadhaar);
       return;
@@ -266,6 +263,7 @@ export default function UnifiedLoginClient({
     const isUpdatingSameSeller =
       existingSeller &&
       (existingSeller.email ?? "").toLowerCase() === normalizedEmail;
+    const formattedLocation = `${sellerCity.trim()}, ${sellerState.trim()}`;
 
     const sellerRecord: SellerProfile = {
       id: isUpdatingSameSeller ? existingSeller.id : "",
@@ -274,6 +272,9 @@ export default function UnifiedLoginClient({
       fullName: sellerFullName.trim(),
       storeName: storeName.trim(),
       workPieceName: workPieceName.trim(),
+      city: sellerCity.trim(),
+      state: sellerState.trim(),
+      location: formattedLocation,
       shopPhoto,
       workplacePhoto,
       workPiecePhotos,
@@ -677,7 +678,7 @@ export default function UnifiedLoginClient({
                       required
                       value={sellerEmail}
                       onChange={(e) => setSellerEmail(e.target.value)}
-                      placeholder="e.g., studio@example.com"
+                      placeholder={t.auth.emailPlaceholder}
                       className="min-h-[48px] w-full rounded-xl border border-white/15 bg-[#141312]/85 px-4 text-sm text-[#faf7f2] placeholder:text-[#faf7f2]/35 focus:border-[#f08046] focus:outline-none"
                     />
                   </div>
@@ -718,6 +719,61 @@ export default function UnifiedLoginClient({
                     placeholder={t.sellerLogin.workPieceNamePlaceholder}
                     className="min-h-[48px] w-full rounded-xl border border-white/15 bg-[#141312]/85 px-4 text-sm text-[#faf7f2] placeholder:text-[#faf7f2]/35 focus:border-[#f08046] focus:outline-none"
                   />
+                </div>
+
+                {/* Explicit Required Shop Location: City/Village/Town + State/UT (empty by default) */}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="seller-city"
+                      className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#e2c48d]"
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-[#f08046]" />
+                      {t.sellerLogin.cityLabel}
+                    </label>
+                    <input
+                      id="seller-city"
+                      type="text"
+                      required
+                      value={sellerCity}
+                      onChange={(e) => setSellerCity(e.target.value)}
+                      placeholder={t.sellerLogin.cityPlaceholder}
+                      className="min-h-[48px] w-full rounded-xl border border-white/15 bg-[#141312]/85 px-4 text-sm text-[#faf7f2] placeholder:text-[#faf7f2]/35 focus:border-[#f08046] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="seller-state"
+                      className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#e2c48d]"
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-[#f08046]" />
+                      {t.sellerLogin.stateLabel}
+                    </label>
+                    <select
+                      id="seller-state"
+                      required
+                      value={sellerState}
+                      onChange={(e) => setSellerState(e.target.value)}
+                      className="min-h-[48px] w-full rounded-xl border border-white/15 bg-[#141312]/85 px-4 text-sm text-[#faf7f2] focus:border-[#f08046] focus:outline-none cursor-pointer"
+                    >
+                      <option
+                        value=""
+                        className="bg-[#1c1a18] text-[#faf7f2]/60"
+                      >
+                        {t.sellerLogin.statePlaceholder}
+                      </option>
+                      {INDIAN_STATES_AND_UTS.map((stateName) => (
+                        <option
+                          key={stateName}
+                          value={stateName}
+                          className="bg-[#1c1a18] text-[#faf7f2]"
+                        >
+                          {stateName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
                 {/* 3 Photo Uploads: Shop, Workplace, Work Pieces */}

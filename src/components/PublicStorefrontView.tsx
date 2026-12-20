@@ -378,7 +378,7 @@ export default function PublicStorefrontView({
                       : "text-[#faf7f2]/70"
                   }`}
                 >
-                  EN
+                  {t.studio.tabEnglish}
                 </button>
                 <button
                   type="button"
@@ -389,19 +389,21 @@ export default function PublicStorefrontView({
                       : "text-[#faf7f2]/70"
                   }`}
                 >
-                  हिन्दी
+                  {t.studio.tabHindi}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setLangTabOverride("regional")}
-                  className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold ${
-                    langTab === "regional"
-                      ? "bg-[#f08046] text-[#141312]"
-                      : "text-[#faf7f2]/70"
-                  }`}
-                >
-                  {langMeta.nativeLabel}
-                </button>
+                {language !== "en" && language !== "hi" && (
+                  <button
+                    type="button"
+                    onClick={() => setLangTabOverride("regional")}
+                    className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold ${
+                      langTab === "regional"
+                        ? "bg-[#f08046] text-[#141312]"
+                        : "text-[#faf7f2]/70"
+                    }`}
+                  >
+                    {langMeta.nativeLabel}
+                  </button>
+                )}
               </div>
             </div>
 
@@ -505,6 +507,25 @@ export default function PublicStorefrontView({
               collapsible
               defaultOpen
             />
+
+            {(shopMeta?.aiReview ||
+              listing.aiReviewByLanguage?.[language] ||
+              listing.aiReview) && (
+              <div
+                data-testid="storefront-ai-review-card"
+                className="rounded-2xl border border-[#e2c48d]/30 bg-gradient-to-br from-[#f08046]/12 via-[#141312]/90 to-[#e2c48d]/10 p-4 space-y-2"
+              >
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e2c48d]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#f08046] shrink-0" />
+                  <span>{t.shops.aiReviewHeading}</span>
+                </div>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#faf7f2]/88">
+                  {shopMeta?.aiReview ??
+                    listing.aiReviewByLanguage?.[language] ??
+                    listing.aiReview}
+                </p>
+              </div>
+            )}
 
             <DirectOrderTrustStrip compact />
           </div>

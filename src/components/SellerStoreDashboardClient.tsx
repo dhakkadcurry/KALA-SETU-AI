@@ -45,6 +45,7 @@ import Handicrafts3DScene from "./Handicrafts3DScene";
 import Navbar from "./Navbar";
 import { useLanguage } from "@/context/LanguageContext";
 import { SEEDED_SHOP_STORES } from "@/data/sample_shops";
+import { INDIAN_STATES_AND_UTS } from "@/data/indian_states";
 import {
   pushFlashToast,
   removeSellerStoreAndAccount,
@@ -72,6 +73,142 @@ import { compressImageToDataUrl } from "@/lib/studioPhoto";
 import { ShopListing, SupportedLanguage } from "@/lib/types";
 
 type OrdersFilterTab = "pending" | "completed" | "all";
+
+const CHART_LABEL_MAPS: Record<
+  Exclude<SupportedLanguage, "en">,
+  Record<string, string>
+> = {
+  gu: {
+    Mon: "સોમ",
+    Tue: "મંગળ",
+    Wed: "બુધ",
+    Thu: "ગુરુ",
+    Fri: "શુક્ર",
+    Sat: "શનિ",
+    Sun: "રવિ",
+    "Wk 1": "અઠ. ૧",
+    "Wk 2": "અઠ. ૨",
+    "Wk 3": "અઠ. ૩",
+    "Wk 4": "અઠ. ૪",
+    Jan: "જાન્યુ",
+    Feb: "ફેબ્રુ",
+    Mar: "માર્ચ",
+    Apr: "એપ્રિલ",
+    May: "મે",
+    Jun: "જૂન",
+    Jul: "જુલાઈ",
+    Aug: "ઓગસ્ટ",
+    Sep: "સપ્ટે",
+    Oct: "ઓક્ટો",
+    Nov: "નવે",
+    Dec: "ડિસે",
+  },
+  hi: {
+    Mon: "सोम",
+    Tue: "मंगल",
+    Wed: "बुध",
+    Thu: "गुरु",
+    Fri: "शुक्र",
+    Sat: "शनि",
+    Sun: "रवि",
+    "Wk 1": "सप्ताह 1",
+    "Wk 2": "सप्ताह 2",
+    "Wk 3": "सप्ताह 3",
+    "Wk 4": "सप्ताह 4",
+    Jan: "जन",
+    Feb: "फर",
+    Mar: "मार्च",
+    Apr: "अप्रैल",
+    May: "मई",
+    Jun: "जून",
+    Jul: "जुलाई",
+    Aug: "अग",
+    Sep: "सित",
+    Oct: "अक्टू",
+    Nov: "नव",
+    Dec: "दिस",
+  },
+  bn: {
+    Mon: "সোম",
+    Tue: "মঙ্গল",
+    Wed: "বুধ",
+    Thu: "বৃহঃ",
+    Fri: "শুক্র",
+    Sat: "শনি",
+    Sun: "রবি",
+    "Wk 1": "সপ্তাহ ১",
+    "Wk 2": "সপ্তাহ ২",
+    "Wk 3": "সপ্তাহ ৩",
+    "Wk 4": "সপ্তাহ ৪",
+    Jan: "জানু",
+    Feb: "ফেব",
+    Mar: "মার্চ",
+    Apr: "এপ্রিল",
+    May: "মে",
+    Jun: "জুন",
+    Jul: "জুলাই",
+    Aug: "আগ",
+    Sep: "সেপ্টে",
+    Oct: "অক্টো",
+    Nov: "নভে",
+    Dec: "ডিসে",
+  },
+  mr: {
+    Mon: "सोम",
+    Tue: "मंगळ",
+    Wed: "बुध",
+    Thu: "गुरु",
+    Fri: "शुक्र",
+    Sat: "शनि",
+    Sun: "रवि",
+    "Wk 1": "आठ. १",
+    "Wk 2": "आठ. २",
+    "Wk 3": "आठ. ३",
+    "Wk 4": "आठ. ४",
+    Jan: "जाने",
+    Feb: "फेब्रु",
+    Mar: "मार्च",
+    Apr: "एप्रिल",
+    May: "मे",
+    Jun: "जून",
+    Jul: "जुलै",
+    Aug: "ऑगस्ट",
+    Sep: "सप्टें",
+    Oct: "ऑक्टो",
+    Nov: "नोव्हें",
+    Dec: "डिसें",
+  },
+  ta: {
+    Mon: "திங்",
+    Tue: "செவ்",
+    Wed: "புத",
+    Thu: "வியா",
+    Fri: "வெள்",
+    Sat: "சனி",
+    Sun: "ஞாயி",
+    "Wk 1": "வாரம் 1",
+    "Wk 2": "வாரம் 2",
+    "Wk 3": "வாரம் 3",
+    "Wk 4": "வாரம் 4",
+    Jan: "ஜன",
+    Feb: "பிப்",
+    Mar: "மார்ச்",
+    Apr: "ஏப்",
+    May: "மே",
+    Jun: "ஜூன்",
+    Jul: "ஜூலை",
+    Aug: "ஆக",
+    Sep: "செப்",
+    Oct: "அக்",
+    Nov: "நவ",
+    Dec: "டிச",
+  },
+};
+
+function localizeChartLabel(label: string, language: SupportedLanguage): string {
+  if (language === "en") return label;
+  return CHART_LABEL_MAPS[language]?.[label] ?? label;
+}
 
 function getLocalizedTitle(item: ShopListing, language: SupportedLanguage): string {
   return (
@@ -195,7 +332,8 @@ export default function SellerStoreDashboardClient() {
   const [editStoreName, setEditStoreName] = useState("");
   const [editFullName, setEditFullName] = useState("");
   const [editWorkPieceName, setEditWorkPieceName] = useState("");
-  const [editLocation, setEditLocation] = useState("");
+  const [editCity, setEditCity] = useState("");
+  const [editState, setEditState] = useState("");
   const [editPhone, setEditPhone] = useState("");
   const [editUpi, setEditUpi] = useState("");
   const [editShopPhoto, setEditShopPhoto] = useState("");
@@ -210,19 +348,34 @@ export default function SellerStoreDashboardClient() {
   const effectiveStoreMeta = useMemo(() => {
     if (!seller) return null;
     const ov = storeOverrides[seller.id];
+    const seededLoc = SEEDED_SHOP_STORES.find((st) => st.id === seller.id)
+      ?.localizedShop?.[language];
+    const rawLocation =
+      ov?.location ||
+      seller.location ||
+      [ov?.city || seller.city, ov?.state || seller.state]
+        .filter(Boolean)
+        .join(", ");
     return {
       ...seller,
       storeName: ov?.storeName || seller.storeName,
       fullName: ov?.fullName || seller.fullName,
       workPieceName: ov?.workPieceName || seller.workPieceName,
-      location: ov?.location || seller.location || "Verified Cluster, India",
+      location: rawLocation,
+      displayStoreName: ov?.storeName || seededLoc?.shopName || seller.storeName,
+      displayFullName: ov?.fullName || seededLoc?.artisanName || seller.fullName,
+      displayWorkPieceName:
+        ov?.workPieceName || seededLoc?.materialSpecialty || seller.workPieceName,
+      displayLocation: ov?.location || seededLoc?.villageState || rawLocation,
+      city: ov?.city || seller.city || "",
+      state: ov?.state || seller.state || "",
       phone: ov?.phone || seller.phone,
       upiId: ov?.upiId !== undefined ? ov.upiId : seller.upiId,
       shopPhoto: ov?.shopPhoto || seller.shopPhoto || "/samples/terracotta-diya.jpg",
       workplacePhoto: ov?.workplacePhoto || seller.workplacePhoto || "",
       paused: Boolean(ov?.paused),
     };
-  }, [seller, storeOverrides]);
+  }, [seller, storeOverrides, language]);
 
   // Assemble all artworks for this seller (published Studio artworks + seeded store artworks + starter workpiece)
   const sellerItems = useMemo(() => {
@@ -344,7 +497,23 @@ export default function SellerStoreDashboardClient() {
     setEditStoreName(effectiveStoreMeta.storeName);
     setEditFullName(effectiveStoreMeta.fullName);
     setEditWorkPieceName(effectiveStoreMeta.workPieceName);
-    setEditLocation(effectiveStoreMeta.location || "");
+    const rawLoc = effectiveStoreMeta.location || "";
+    const locParts = rawLoc.split(",").map((s) => s.trim());
+    const matchedState =
+      effectiveStoreMeta.state ||
+      INDIAN_STATES_AND_UTS.find(
+        (st) => st.toLowerCase() === (locParts[locParts.length - 1] || "").toLowerCase()
+      ) ||
+      "";
+    const parsedCity =
+      effectiveStoreMeta.city ||
+      (matchedState && locParts.length >= 2
+        ? locParts.slice(0, -1).join(", ")
+        : matchedState
+        ? ""
+        : rawLoc);
+    setEditCity(parsedCity);
+    setEditState(matchedState);
     setEditPhone(effectiveStoreMeta.phone);
     setEditUpi(effectiveStoreMeta.upiId);
     setEditShopPhoto(effectiveStoreMeta.shopPhoto);
@@ -381,11 +550,18 @@ export default function SellerStoreDashboardClient() {
       return;
     }
 
+    if (!editCity.trim() || !editState.trim()) {
+      setEditError(t.sellerLogin.validationLocation);
+      return;
+    }
+
     updateSellerStoreDetails(seller, {
       storeName: editStoreName.trim(),
       fullName: editFullName.trim(),
       workPieceName: editWorkPieceName.trim(),
-      location: editLocation.trim() || "Verified Rural Studio, India",
+      city: editCity.trim(),
+      state: editState.trim(),
+      location: `${editCity.trim()}, ${editState.trim()}`,
       phone: cleanPhone,
       upiId: editUpi.trim(),
       shopPhoto: editShopPhoto || seller.shopPhoto,
@@ -515,21 +691,21 @@ export default function SellerStoreDashboardClient() {
                       data-testid="seller-dashboard-store-name"
                       className="font-display text-3xl sm:text-4xl font-semibold text-[#faf7f2]"
                     >
-                      {effectiveStoreMeta.storeName}
+                      {effectiveStoreMeta.displayStoreName}
                     </h1>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#faf7f2]/75">
                       <span className="inline-flex items-center gap-1.5 font-medium text-[#e2c48d]">
                         <User className="h-3.5 w-3.5 text-[#f08046]" />
-                        {effectiveStoreMeta.fullName}
+                        {effectiveStoreMeta.displayFullName}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <MapPin className="h-3.5 w-3.5 text-[#f08046]" />
-                        {effectiveStoreMeta.location}
+                        {effectiveStoreMeta.displayLocation}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Sparkles className="h-3.5 w-3.5 text-[#f08046]" />
-                        {effectiveStoreMeta.workPieceName}
+                        {effectiveStoreMeta.displayWorkPieceName}
                       </span>
                     </div>
                   </div>
@@ -763,7 +939,7 @@ export default function SellerStoreDashboardClient() {
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#f08046]" />
                       <span className="font-bold text-[#e2c48d]">
-                        {activeChartPoint.pt.label}
+                        {localizeChartLabel(activeChartPoint.pt.label, language)}
                       </span>
                       <span className="text-[#faf7f2]/80">
                         · {activeChartPoint.pt.ordersCount}{" "}
@@ -809,7 +985,7 @@ export default function SellerStoreDashboardClient() {
                       className="pointer-events-none absolute top-1 z-20 -translate-x-1/2 rounded-xl border border-[#e2c48d]/45 bg-[#141312]/95 px-3 py-2 text-[11px] shadow-2xl backdrop-blur-md"
                     >
                       <div className="font-bold text-[#e2c48d]">
-                        {activeChartPoint.pt.label} ·{" "}
+                        {localizeChartLabel(activeChartPoint.pt.label, language)} ·{" "}
                         {formatInr(activeChartPoint.pt.revenue)}
                       </div>
                       <div className="text-[#faf7f2]/75">
@@ -915,7 +1091,7 @@ export default function SellerStoreDashboardClient() {
                           key={item.pt.key}
                           tabIndex={0}
                           role="button"
-                          aria-label={`${item.pt.label}: ${formatInr(
+                          aria-label={`${localizeChartLabel(item.pt.label, language)}: ${formatInr(
                             item.pt.revenue
                           )} (${item.pt.ordersCount} ${
                             t.yourStore.ordersTooltipSuffix
@@ -954,7 +1130,7 @@ export default function SellerStoreDashboardClient() {
                             fontSize="11"
                             fontWeight={isActive ? "700" : "500"}
                           >
-                            {item.pt.label}
+                            {localizeChartLabel(item.pt.label, language)}
                           </text>
                         </g>
                       );
@@ -1690,41 +1866,75 @@ export default function SellerStoreDashboardClient() {
                 </div>
               </div>
 
+              <div>
+                <label
+                  htmlFor="edit-workpiece-name"
+                  className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#e2c48d]"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#f08046]" />
+                  {t.sellerLogin.workPieceNameLabel}
+                </label>
+                <input
+                  id="edit-workpiece-name"
+                  type="text"
+                  required
+                  value={editWorkPieceName}
+                  onChange={(e) => setEditWorkPieceName(e.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#141312]/90 px-3.5 text-sm text-[#faf7f2] focus:border-[#f08046] focus:outline-none"
+                />
+              </div>
+
               <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
                   <label
-                    htmlFor="edit-workpiece-name"
+                    htmlFor="edit-city"
                     className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#e2c48d]"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#f08046]" />
-                    {t.sellerLogin.workPieceNameLabel}
+                    <MapPin className="h-3.5 w-3.5 text-[#f08046]" />
+                    {t.sellerLogin.cityLabel}
                   </label>
                   <input
-                    id="edit-workpiece-name"
+                    id="edit-city"
                     type="text"
                     required
-                    value={editWorkPieceName}
-                    onChange={(e) => setEditWorkPieceName(e.target.value)}
+                    value={editCity}
+                    onChange={(e) => setEditCity(e.target.value)}
+                    placeholder={t.sellerLogin.cityPlaceholder}
                     className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#141312]/90 px-3.5 text-sm text-[#faf7f2] focus:border-[#f08046] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
-                    htmlFor="edit-location"
+                    htmlFor="edit-state"
                     className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#e2c48d]"
                   >
                     <MapPin className="h-3.5 w-3.5 text-[#f08046]" />
-                    {t.yourStore.locationLabel}
+                    {t.sellerLogin.stateLabel}
                   </label>
-                  <input
-                    id="edit-location"
-                    type="text"
-                    value={editLocation}
-                    onChange={(e) => setEditLocation(e.target.value)}
-                    placeholder={t.yourStore.locationPlaceholder}
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#141312]/90 px-3.5 text-sm text-[#faf7f2] focus:border-[#f08046] focus:outline-none"
-                  />
+                  <select
+                    id="edit-state"
+                    required
+                    value={editState}
+                    onChange={(e) => setEditState(e.target.value)}
+                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#141312]/90 px-3.5 text-sm text-[#faf7f2] focus:border-[#f08046] focus:outline-none cursor-pointer"
+                  >
+                    <option
+                      value=""
+                      className="bg-[#1c1a18] text-[#faf7f2]/60"
+                    >
+                      {t.sellerLogin.statePlaceholder}
+                    </option>
+                    {INDIAN_STATES_AND_UTS.map((stateName) => (
+                      <option
+                        key={stateName}
+                        value={stateName}
+                        className="bg-[#1c1a18] text-[#faf7f2]"
+                      >
+                        {stateName}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
@@ -2019,8 +2229,9 @@ export default function SellerStoreDashboardClient() {
                         {t.fairPricingDrawer.craftLaborLabel}
                       </p>
                       <p className="text-[11px] text-[#faf7f2]/60">
-                        {inspectedItem.estimatedLaborHours} hrs × ₹
-                        {inspectedItem.pricing.fairHourlyRate}/hr fair wage
+                        {inspectedItem.estimatedLaborHours} {t.yourStore.hoursShortLabel} × ₹
+                        {inspectedItem.pricing.fairHourlyRate}
+                        {t.fairPrice.perHourSuffix} {t.yourStore.fairWageLabel}
                       </p>
                     </div>
                     <span className="font-mono text-sm font-bold text-[#f08046]">

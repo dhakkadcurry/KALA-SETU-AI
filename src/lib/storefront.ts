@@ -391,7 +391,12 @@ export function sellerProfileToShopListing(seller: SellerProfile): ShopListing {
     seller.shopPhoto ||
     seller.workplacePhoto ||
     "/samples/terracotta-diya.jpg";
-  const story = `${seller.workPieceName} handcrafted by ${seller.fullName} at ${seller.storeName}. Every piece is created directly at our verified artisan workshop and dispatched straight to buyers.`;
+  const exactLocation =
+    seller.location?.trim() ||
+    [seller.city?.trim(), seller.state?.trim()].filter(Boolean).join(", ");
+  const story = `${seller.workPieceName} handcrafted by ${seller.fullName} at ${seller.storeName}${
+    exactLocation ? ` (${exactLocation})` : ""
+  }. Every piece is created directly at our verified artisan workshop and dispatched straight to buyers.`;
 
   return {
     id: seller.id,
@@ -401,7 +406,7 @@ export function sellerProfileToShopListing(seller: SellerProfile): ShopListing {
     selectedLanguage: "en",
     productTitle: seller.workPieceName,
     category: shopCategory,
-    cluster: seller.location || `${seller.storeName} · Verified Cluster`,
+    cluster: exactLocation || seller.storeName,
     materialsDetected: ["Handcrafted Artisan Work", "Direct Workshop"],
     estimatedLaborHours: 8,
     localPriceMentioned: 850,
@@ -411,13 +416,48 @@ export function sellerProfileToShopListing(seller: SellerProfile): ShopListing {
       en: { title: seller.workPieceName, description: story },
       hi: {
         title: seller.workPieceName,
-        description: `${seller.fullName} (${seller.storeName}) द्वारा निर्मित हस्तशिल्प ${seller.workPieceName}। सीधे कारीगर कार्यशाला से।`,
+        description: `${seller.fullName} (${seller.storeName}${
+          exactLocation ? `, ${exactLocation}` : ""
+        }) द्वारा निर्मित हस्तशिल्प ${seller.workPieceName}। सीधे कारीगर कार्यशाला से।`,
       },
       regional: {
         language: "Hindi",
         code: "hi",
         title: seller.workPieceName,
         description: story,
+      },
+      byLanguage: {
+        en: { title: seller.workPieceName, description: story },
+        hi: {
+          title: seller.workPieceName,
+          description: `${seller.fullName} (${seller.storeName}${
+            exactLocation ? `, ${exactLocation}` : ""
+          }) द्वारा निर्मित हस्तशिल्प ${seller.workPieceName}। सीधे कारीगर कार्यशाला से।`,
+        },
+        bn: {
+          title: seller.workPieceName,
+          description: `${seller.storeName}${
+            exactLocation ? ` (${exactLocation})` : ""
+          }-এর কারিগর ${seller.fullName} কর্তৃক হাতে তৈরি ${seller.workPieceName}।`,
+        },
+        mr: {
+          title: seller.workPieceName,
+          description: `${seller.storeName}${
+            exactLocation ? ` (${exactLocation})` : ""
+          } येथील कारागीर ${seller.fullName} यांनी हाताने बनवलेले ${seller.workPieceName}.`,
+        },
+        ta: {
+          title: seller.workPieceName,
+          description: `${seller.storeName}${
+            exactLocation ? ` (${exactLocation})` : ""
+          } கலைஞர் ${seller.fullName} அவர்களால் கையால் செய்யப்பட்ட ${seller.workPieceName}.`,
+        },
+        gu: {
+          title: seller.workPieceName,
+          description: `${seller.storeName}${
+            exactLocation ? ` (${exactLocation})` : ""
+          } ના કારીગર ${seller.fullName} દ્વારા હાથે બનાવેલી ${seller.workPieceName}. સીધી કારીગર કાર્યશાળામાંથી.`,
+        },
       },
     },
     pricing: {
@@ -430,6 +470,14 @@ export function sellerProfileToShopListing(seller: SellerProfile): ShopListing {
       upliftPercent: 48,
       seasonalPeak: "Festive & Gifting Season",
       seasonalDemandTip: "Handcrafted direct from verified artisan workshop.",
+      seasonalDemandTipByLanguage: {
+        en: "Handcrafted direct from verified artisan workshop.",
+        hi: "सत्यापित ग्रामीण कार्यशाला से सीधे हाथ से निर्मित।",
+        bn: "যাচাইকৃত গ্রামীণ কর্মশালা থেকে সরাসরি হাতে তৈরি।",
+        mr: "प्रमाणित ग्रामीण कार्यशाळेतून थेट हाताने निर्मित.",
+        ta: "சரிபார்க்கப்பட்ட கிராமப்புற பட்டறையிலிருந்து நேரடியாகக் கையால் செய்யப்பட்டது.",
+        gu: "ચકાસાયેલ ગ્રામીણ કાર્યશાળામાંથી સીધી હાથે બનાવેલી કૃતિ.",
+      },
     },
     voiceSummaryScript: story,
     artisanName: seller.storeName,
@@ -445,9 +493,82 @@ export function sellerProfileToShopListing(seller: SellerProfile): ShopListing {
     workPiecePhotos: seller.workPiecePhotos,
     shopCategory,
     categories: [shopCategory],
-    stateLocation: seller.location || "Verified Rural Studio, India",
+    stateLocation: exactLocation,
     verifiedFairTrade: true,
     isNew: true,
+    localizedMeta: {
+      en: {
+        title: seller.workPieceName,
+        description: story,
+        artisanName: seller.storeName,
+        stateLocation: exactLocation,
+        seasonalTip: "Handcrafted direct from verified artisan workshop.",
+        aiReview: `Verified direct craft from ${seller.storeName}${
+          exactLocation ? ` in ${exactLocation}` : ""
+        }. Fair pricing covers authentic handwork and direct dispatch.`,
+      },
+      hi: {
+        title: seller.workPieceName,
+        description: `${seller.fullName} (${seller.storeName}${
+          exactLocation ? `, ${exactLocation}` : ""
+        }) द्वारा निर्मित हस्तशिल्प ${seller.workPieceName}। सीधे कारीगर कार्यशाला से।`,
+        artisanName: seller.storeName,
+        stateLocation: exactLocation,
+        seasonalTip: "सत्यापित ग्रामीण कार्यशाला से सीधे हाथ से निर्मित।",
+        aiReview: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        } की सत्यापित हस्तकला। उचित मूल्य में कारीगरी और सीधी डिलीवरी शामिल है।`,
+      },
+      bn: {
+        title: seller.workPieceName,
+        description: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        }-এর কারিগর ${seller.fullName} কর্তৃক হাতে তৈরি ${seller.workPieceName}।`,
+        artisanName: seller.storeName,
+        stateLocation: exactLocation,
+        seasonalTip: "যাচাইকৃত গ্রামীণ কর্মশালা থেকে সরাসরি হাতে তৈরি।",
+        aiReview: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        }-এর যাচাইকৃত হস্তশিল্প। ন্যায্য মূল্যে খাঁটি কারুকার্য নিশ্চিত।`,
+      },
+      mr: {
+        title: seller.workPieceName,
+        description: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        } येथील कारागीर ${seller.fullName} यांनी हाताने बनवलेले ${seller.workPieceName}.`,
+        artisanName: seller.storeName,
+        stateLocation: exactLocation,
+        seasonalTip: "प्रमाणित ग्रामीण कार्यशाळेतून थेट हाताने निर्मित.",
+        aiReview: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        } मधील प्रमाणित हस्तकला. योग्य किमतीत अस्सल कारागिरीची हमी.`,
+      },
+      ta: {
+        title: seller.workPieceName,
+        description: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        } கலைஞர் ${seller.fullName} அவர்களால் கையால் செய்யப்பட்ட ${seller.workPieceName}.`,
+        artisanName: seller.storeName,
+        stateLocation: exactLocation,
+        seasonalTip:
+          "சரிபார்க்கப்பட்ட கிராமப்புற பட்டறையிலிருந்து நேரடியாகக் கையால் செய்யப்பட்டது.",
+        aiReview: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        } வழங்கும் சரிபார்க்கப்பட்ட கைவினைப் பொருள். நியாய விலை உறுதி.`,
+      },
+      gu: {
+        title: seller.workPieceName,
+        description: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        } ના કારીગર ${seller.fullName} દ્વારા હાથે બનાવેલી ${seller.workPieceName}. સીધી કારીગર કાર્યશાળામાંથી.`,
+        artisanName: seller.storeName,
+        stateLocation: exactLocation,
+        seasonalTip: "ચકાસાયેલ ગ્રામીણ કાર્યશાળામાંથી સીધી હાથે બનાવેલી કૃતિ.",
+        aiReview: `${seller.storeName}${
+          exactLocation ? ` (${exactLocation})` : ""
+        } ની ચકાસાયેલ હસ્તકલા. યોગ્ય કિંમતમાં અસલ કારીગરી અને સીધી રવાનગી સામેલ છે.`,
+      },
+    },
   };
 }
 

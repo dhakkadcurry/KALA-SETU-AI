@@ -29,6 +29,8 @@ const LISTING_SCHEMA = {
     localPriceMentioned: { type: "number" },
     materialCostEstimate: { type: "number" },
     craftStory: { type: "string" },
+    aiReview: { type: "string" },
+    careInstructions: { type: "string" },
     voiceTranscript: { type: "string" },
     seoTags: { type: "array", items: { type: "string" } },
     translations: {
@@ -206,6 +208,8 @@ Instructions:
    - Accurate Hindi ("hi") and target regional language ("regional" in ${targetLangName}) title & description.
    - 5 high-intent SEO tags.
    - A warm, clear 2-3 sentence spoken summary script ("voiceSummaryScript") in ${targetLangName} reassuring the artisan of their fair price math.
+   - A concise 1-2 sentence AI quality & fair-pricing review ("aiReview") written strictly in ${targetLangName} summarizing authenticity, handwork value, and fair-price benefit.
+   - Practical craft care instructions ("careInstructions") written strictly in ${targetLangName}.
 Return strictly valid JSON matching the schema.`;
 
         const contentBlocks: Array<
@@ -252,6 +256,8 @@ Return strictly valid JSON matching the schema.`;
             localPriceMentioned: number;
             materialCostEstimate?: number;
             craftStory: string;
+            aiReview?: string;
+            careInstructions?: string;
             voiceTranscript?: string;
             seoTags: string[];
             translations: {
@@ -307,6 +313,14 @@ Return strictly valid JSON matching the schema.`;
             estimatedLaborHours: laborHours,
             localPriceMentioned: pricing.localFairPrice,
             craftStory: parsed.craftStory,
+            aiReview: parsed.aiReview || undefined,
+            aiReviewByLanguage: parsed.aiReview
+              ? { [language]: parsed.aiReview }
+              : undefined,
+            careInstructions: parsed.careInstructions || undefined,
+            careInstructionsByLanguage: parsed.careInstructions
+              ? { [language]: parsed.careInstructions }
+              : undefined,
             seoTags: parsed.seoTags?.slice(0, 6) ?? [benchmark.category],
             translations: {
               en: parsed.translations.en,
@@ -328,6 +342,7 @@ Return strictly valid JSON matching the schema.`;
             },
             pricing,
             voiceSummaryScript: parsed.voiceSummaryScript,
+            voiceSummaryByLanguage: { [language]: parsed.voiceSummaryScript },
             voiceTranscript: parsed.voiceTranscript || textNote || undefined,
             artisanName:
               artisanName || preset?.artisanName || "Gramin Kala Collective",
@@ -398,12 +413,66 @@ Return strictly valid JSON matching the schema.`;
         title: `${matched.name} — प्रमाणित हस्तशिल्प`,
         description: `${matched.cluster} के ग्रामीण कारीगरों द्वारा ${hours} घंटे की मेहनत से हाथ से निर्मित।`,
       };
+      listing.translations.byLanguage = {
+        en: listing.translations.en,
+        hi: listing.translations.hi,
+        bn: {
+          title: `${matched.name} — খাঁটি হস্তশিল্প`,
+          description: `${matched.cluster}-এর গ্রামীণ শিল্পীদের ${hours} ঘণ্টার নিপুণ পরিশ্রমে হাতে তৈরি।`,
+        },
+        mr: {
+          title: `${matched.name} — प्रमाणित हस्तकला`,
+          description: `${matched.cluster} येथील ग्रामीण कारागिरांनी ${hours} तासांच्या मेहनतीने हाताने तयार केलेले.`,
+        },
+        ta: {
+          title: `${matched.name} — சான்றளிக்கப்பட்ட கைவினைப் பொருள்`,
+          description: `${matched.cluster} கிராமப்புற கைவினைஞர்களால் ${hours} மணி நேர உழைப்பில் கையால் செய்யப்பட்டது.`,
+        },
+        gu: {
+          title: `${matched.name} — પ્રમાણિત હસ્તકલા`,
+          description: `${matched.cluster} ના ગ્રામીણ કારીગરો દ્વારા ${hours} કલાકની મહેનતથી હાથેથી નિર્મિત.`,
+        },
+      };
       listing.translations.regional = {
         language: getLanguageDisplayName(language),
         code: language,
-        title: matched.name,
-        description: listing.craftStory,
+        title: listing.translations.byLanguage[language]?.title ?? matched.name,
+        description:
+          listing.translations.byLanguage[language]?.description ??
+          listing.craftStory,
       };
+      const customAiReviews: Record<SupportedLanguage, string> = {
+        en: `Verified authentic handmade craft from ${matched.cluster}. Direct pricing safeguards ${hours}h of fair artisan labor vs. local middleman rates.`,
+        hi: `${matched.cluster} का प्रमाणित हस्तशिल्प। सीधी कीमत ${hours} घंटे के उचित कारीगर श्रम की रक्षा करती है।`,
+        bn: `${matched.cluster}-এর খাঁটি হস্তশিল্প। সরাসরি দাম ${hours} ঘণ্টার ন্যায্য শ্রম নিশ্চিত করে।`,
+        mr: `${matched.cluster} येथील अस्सल हस्तकला. थेट किंमत ${hours} तासांच्या न्याय्य कारागीर श्रमाचे संरक्षण करते.`,
+        ta: `${matched.cluster}-இன் உண்மையான கைவினைப் பொருள். நேரடி விலை ${hours} மணி நேர நியாயமான உழைப்பைப் பாதுகாக்கிறது.`,
+        gu: `${matched.cluster} ની પ્રમાણિત હસ્તકલા. સીધી કિંમત સ્થાનિક વચેટિયાના દર સામે ${hours} કલાકના વાજબી કારીગર શ્રમનું રક્ષણ કરે છે.`,
+      };
+      listing.aiReviewByLanguage = customAiReviews;
+      listing.aiReview = customAiReviews[language];
+
+      const customVoiceSummaries: Record<SupportedLanguage, string> = {
+        en: `Recommended fair price is ₹${pricing.recommendedFloor}, covering materials and ${hours} hours of skilled labor.`,
+        hi: `अनुशंसित उचित कीमत ₹${pricing.recommendedFloor} है, जिसमें सामग्री और ${hours} घंटे की मेहनत शामिल है।`,
+        bn: `প্রস্তাবিত ন্যায্য দাম ₹${pricing.recommendedFloor}, যাতে কাঁচামাল ও ${hours} ঘণ্টার শ্রম অন্তর্ভুক্ত।`,
+        mr: `शिफारस केलेली न्याय्य किंमत ₹${pricing.recommendedFloor} आहे, ज्यात साहित्य व ${hours} तासांचे श्रम समाविष्ट आहे.`,
+        ta: `பரிந்துரைக்கப்பட்ட நியாயமான விலை ₹${pricing.recommendedFloor}; இதில் மூலப்பொருள் மற்றும் ${hours} மணி நேர உழைப்பு அடங்கும்.`,
+        gu: `ભલામણ કરેલ વાજબી કિંમત ₹${pricing.recommendedFloor} છે, જેમાં કાચો માલ અને ${hours} કલાકની મહેનત સામેલ છે.`,
+      };
+      listing.voiceSummaryByLanguage = customVoiceSummaries;
+      listing.voiceSummaryScript = customVoiceSummaries[language];
+
+      const customCareInstructions: Record<SupportedLanguage, string> = {
+        en: "Clean gently with a soft dry cloth. Store in a cool, dry place away from direct moisture.",
+        hi: "नरम सूखे कपड़े से हल्के से साफ करें। नमी से दूर ठंडी और सूखी जगह पर रखें।",
+        bn: "নরম শুকনো কাপড় দিয়ে আলতোভাবে পরিষ্কার করুন। আর্দ্রতা থেকে দূরে শুকনো স্থানে রাখুন।",
+        mr: "मऊ कोरड्या कापडाने हलक्या हाताने स्वच्छ करा. ओलाव्यापासून दूर थंड, कोरड्या जागी ठेवा.",
+        ta: "மென்மையான உலர்ந்த துணியால் துடைக்கவும். ஈரப்பதம் இல்லாத குளிர்ந்த, உலர்ந்த இடத்தில் சேமிக்கவும்.",
+        gu: "નરમ સૂકા કપડાથી હળવેથી સાફ કરો. ભેજથી દૂર ઠંડી અને સૂકી જગ્યાએ સાચવો.",
+      };
+      listing.careInstructionsByLanguage = customCareInstructions;
+      listing.careInstructions = customCareInstructions[language];
       listing.seoTags = [
         matched.category,
         matched.cluster.split(",")[0],

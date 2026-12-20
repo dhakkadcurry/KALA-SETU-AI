@@ -22,6 +22,7 @@ interface FairPriceCardProps {
   pricing: PricingBreakdown;
   laborHours: number;
   voiceSummaryScript: string;
+  seasonalTipOverride?: string;
   customAskingPrice?: number;
   onAdjustPricing?: (next: {
     laborHours: number;
@@ -33,6 +34,7 @@ export default function FairPriceCard({
   pricing,
   laborHours,
   voiceSummaryScript,
+  seasonalTipOverride,
   customAskingPrice,
   onAdjustPricing,
 }: FairPriceCardProps) {
@@ -446,11 +448,14 @@ export default function FairPriceCard({
         <div className="flex items-center gap-2 text-xs font-semibold text-[#e2c48d]">
           <Sparkles className="h-3.5 w-3.5 text-[#f08046]" />
           <span>
-            {t.fairPrice.seasonalTipPrefix} · {pricing.seasonalPeak}
+            {t.fairPrice.seasonalTipPrefix} ·{" "}
+            {pricing.seasonalPeakByLanguage?.[language] ?? pricing.seasonalPeak}
           </span>
         </div>
         <p className="mt-1.5 text-xs leading-relaxed text-[#faf7f2]/85">
-          {pricing.seasonalDemandTip}
+          {seasonalTipOverride ??
+            pricing.seasonalDemandTipByLanguage?.[language] ??
+            pricing.seasonalDemandTip}
         </p>
       </div>
 

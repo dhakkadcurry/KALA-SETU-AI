@@ -198,6 +198,8 @@ export interface TranslationDictionary {
     extraEarningsLabel: string;
     themeLightAria: string;
     themeDarkAria: string;
+    hoursShortLabel: string;
+    fairWageLabel: string;
   };
   switcher: {
     eyebrow: string;
@@ -258,6 +260,11 @@ export interface TranslationDictionary {
     validationRequired: string;
     validationAadhaar: string;
     validationPhotos: string;
+    cityLabel: string;
+    cityPlaceholder: string;
+    stateLabel: string;
+    statePlaceholder: string;
+    validationLocation: string;
   };
   buyerLogin: {
     eyebrow: string;
@@ -519,6 +526,7 @@ export interface TranslationDictionary {
     drawerWhatsappCta: string;
     drawerFullPageCta: string;
     drawerClose: string;
+    aiReviewHeading: string;
   };
   fairPricingDrawer: {
     badgeAiDrafted: string;
@@ -790,6 +798,8 @@ const EN_BASE: TranslationDictionary = {
       extraEarningsLabel: "Extra Earnings vs. Middleman",
       themeLightAria: "Switch to outdoor light mode",
       themeDarkAria: "Switch to dark studio mode",
+      hoursShortLabel: "hrs",
+      fairWageLabel: "fair wage",
     },
     switcher: {
       eyebrow: "DUAL-MODE ECOSYSTEM",
@@ -854,6 +864,12 @@ const EN_BASE: TranslationDictionary = {
       validationAadhaar: "Please enter a valid 12-digit Aadhaar ID number.",
       validationPhotos:
         "Please upload a shop photo, a workplace photo, and at least one work piece photo.",
+      cityLabel: "City / Village / Town",
+      cityPlaceholder: "Enter your city, village, or town",
+      stateLabel: "State / Union Territory",
+      statePlaceholder: "Select State",
+      validationLocation:
+        "Please enter your city/village/town and select your state before registering.",
     },
     buyerLogin: {
       eyebrow: "BUYER PROFILE · FAST CHECKOUT",
@@ -1199,6 +1215,7 @@ const EN_BASE: TranslationDictionary = {
       drawerWhatsappCta: "Chat on WhatsApp",
       drawerFullPageCta: "Open Full Storefront Page",
       drawerClose: "Close",
+      aiReviewHeading: "AI Quality & Fair-Pricing Review",
     },
     fairPricingDrawer: {
       badgeAiDrafted: "How AI drafted this listing",
@@ -1479,6 +1496,8 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       extraEarningsLabel: "बिचौलिया दर से अतिरिक्त कमाई",
       themeLightAria: "आउटडोर लाइट मोड चालू करें",
       themeDarkAria: "डार्क स्टूडियो मोड चालू करें",
+      hoursShortLabel: "घंटे",
+      fairWageLabel: "उचित मज़दूरी",
     },
     switcher: {
       eyebrow: "दो-मोड डिजिटल बाज़ार",
@@ -1543,6 +1562,12 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       validationAadhaar: "कृपया सही 12-अंकों का आधार नंबर दर्ज करें।",
       validationPhotos:
         "कृपया दुकान की फोटो, कार्यशाला की फोटो और कम से कम एक कलाकृति की फोटो अपलोड करें।",
+      cityLabel: "शहर / गाँव / कस्बा",
+      cityPlaceholder: "अपना शहर, गाँव या कस्बा लिखें",
+      stateLabel: "राज्य / केंद्र शासित प्रदेश",
+      statePlaceholder: "राज्य चुनें",
+      validationLocation:
+        "कृपया पंजीकरण से पहले अपना शहर/गाँव और राज्य अवश्य चुनें।",
     },
     buyerLogin: {
       eyebrow: "खरीदार प्रोफ़ाइल · तेज़ चेकआउट",
@@ -1887,6 +1912,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       drawerWhatsappCta: "व्हाट्सएप पर बात करें",
       drawerFullPageCta: "पूरा स्टोरफ्रंट पेज खोलें",
       drawerClose: "बंद करें",
+      aiReviewHeading: "AI गुणवत्ता और उचित मूल्य समीक्षा",
     },
     fairPricingDrawer: {
       badgeAiDrafted: "AI ने यह सूची कैसे बनाई",
@@ -2164,6 +2190,8 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       extraEarningsLabel: "মধ্যস্থতাকারীর চেয়ে অতিরিক্ত আয়",
       themeLightAria: "আউটডোর লাইট মোড চালু করুন",
       themeDarkAria: "ডার্ক স্টুডিও মোড চালু করুন",
+      hoursShortLabel: "ঘণ্টা",
+      fairWageLabel: "ন্যায্য মজুরি",
     },
     switcher: {
       eyebrow: "দ্বিমুখী ডিজিটাল বাজার",
@@ -2228,6 +2256,12 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       validationAadhaar: "অনুগ্রহ করে সঠিক ১২-সংখ্যার আধার নম্বর লিখুন।",
       validationPhotos:
         "অনুগ্রহ করে দোকানের ছবি, কর্মশালার ছবি এবং অন্তত একটি শিল্পকর্মের ছবি আপলোড করুন।",
+      cityLabel: "শহর / গ্রাম / অঞ্চল",
+      cityPlaceholder: "আপনার শহর বা গ্রামের নাম লিখুন",
+      stateLabel: "রাজ্য / কেন্দ্রশাসিত অঞ্চল",
+      statePlaceholder: "রাজ্য নির্বাচন করুন",
+      validationLocation:
+        "অনুগ্রহ করে নিবন্ধনের আগে আপনার শহর/গ্রাম ও রাজ্য নির্বাচন করুন।",
     },
     buyerLogin: {
       eyebrow: "ক্রেতা প্রোফাইল · দ্রুত চেকআউট",
@@ -2570,6 +2604,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       drawerWhatsappCta: "হোয়াটসঅ্যাপে কথা বলুন",
       drawerFullPageCta: "সম্পূর্ণ স্টোরফ্রন্ট খুলুন",
       drawerClose: "বন্ধ করুন",
+      aiReviewHeading: "AI মান ও ন্যায্য মূল্য পর্যালোচনা",
     },
     fairPricingDrawer: {
       badgeAiDrafted: "AI কীভাবে তালিকা তৈরি করেছে",
@@ -2847,6 +2882,8 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       extraEarningsLabel: "मध्यस्थापेक्षा अतिरिक्त कमाई",
       themeLightAria: "आउटडोअर लाइट मोड सुरू करा",
       themeDarkAria: "डार्क स्टुडिओ मोड सुरू करा",
+      hoursShortLabel: "तास",
+      fairWageLabel: "योग्य मजुरी",
     },
     switcher: {
       eyebrow: "दुहेरी-मोड डिजिटल बाजारपेठ",
@@ -2911,6 +2948,12 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       validationAadhaar: "कृपया वैध १२-अंकी आधार क्रमांक प्रविष्ट करा.",
       validationPhotos:
         "कृपया दुकानाचा फोटो, कार्यशाळेचा फोटो आणि किमान एक कलाकृतीचा फोटो अपलोड करा.",
+      cityLabel: "शहर / गाव / तालुका",
+      cityPlaceholder: "तुमचे शहर किंवा गाव लिहा",
+      stateLabel: "राज्य / केंद्रशासित प्रदेश",
+      statePlaceholder: "राज्य निवडा",
+      validationLocation:
+        "कृपया नोंदणीपूर्वी तुमचे शहर/गाव आणि राज्य निवडा.",
     },
     buyerLogin: {
       eyebrow: "खरेदीदार प्रोफाइल · जलद चेकआउट",
@@ -3253,6 +3296,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       drawerWhatsappCta: "व्हॉट्सअ‍ॅपवर बोला",
       drawerFullPageCta: "पूर्ण स्टोअरफ्रंट पेज उघडा",
       drawerClose: "बंद करा",
+      aiReviewHeading: "AI गुणवत्ता व योग्य किंमत आढावा",
     },
     fairPricingDrawer: {
       badgeAiDrafted: "AI ने ही यादी कशी तयार केली",
@@ -3530,6 +3574,8 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       extraEarningsLabel: "இடைத்தரகரை விட கூடுதல் வருமானம்",
       themeLightAria: "வெளிப்புற வெளிச்சப் பயன்முறைக்கு மாறு",
       themeDarkAria: "இருண்ட ஸ்டுடியோ பயன்முறைக்கு மாறு",
+      hoursShortLabel: "மணி",
+      fairWageLabel: "நியாய கூலி",
     },
     switcher: {
       eyebrow: "இரு-முறை டிஜிட்டல் சந்தை",
@@ -3594,6 +3640,12 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       validationAadhaar: "சரியான 12-இலக்க ஆதார் எண்ணை உள்ளிடவும்.",
       validationPhotos:
         "கடைப் படம், பணிமனைப் படம் மற்றும் குறைந்தபட்சம் ஒரு கலைப்பொருள் படத்தைப் பதிவேற்றவும்.",
+      cityLabel: "நகரம் / கிராமம் / ஊர்",
+      cityPlaceholder: "உங்கள் நகரம் அல்லது கிராமத்தை உள்ளிடவும்",
+      stateLabel: "மாநிலம் / யூனியன் பிரதேசம்",
+      statePlaceholder: "மாநிலத்தைத் தேர்ந்தெடுக்கவும்",
+      validationLocation:
+        "பதிவு செய்வதற்கு முன் உங்கள் நகரம்/கிராமம் மற்றும் மாநிலத்தைத் தேர்ந்தெடுக்கவும்.",
     },
     buyerLogin: {
       eyebrow: "வாங்குபவர் சுயவிவரம் · விரைவு செக்அவுட்",
@@ -3936,6 +3988,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       drawerWhatsappCta: "வாட்ஸ்அப்பில் பேசு",
       drawerFullPageCta: "முழு கடைப் பக்கத்தைத் திற",
       drawerClose: "மூடு",
+      aiReviewHeading: "AI தரம் மற்றும் நியாய விலை மதிப்பாய்வு",
     },
     fairPricingDrawer: {
       badgeAiDrafted: "AI இந்தப் பட்டியலை உருவாக்கிய விதம்",
@@ -3997,35 +4050,125 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
     },
   },
   gu: {
-    ...EN_BASE,
     nav: {
-      ...EN_BASE.nav,
       brandMain: "કલાસેતુ",
       brandAi: "AI",
+      eventBadge: "એડેપ્ટિક્સ 2026",
       tabStudio: "કારીગર સ્ટુડિયો",
       tabStudioSub: "ગ્રામીણ કારીગરો માટે",
       tabShops: "દુકાનો જુઓ",
       tabShopsSub: "ખરીદદારો માટે",
+      howItWorks: "કેવી રીતે કામ કરે છે",
+      sampleStorefront: "નમૂના દુકાન",
       languageLabel: "ભાષા",
+      ctaPrototype: "સ્ટુડિયો ખોલો",
       verifiedShopsCount: "દુકાનો",
       mode3dOn: "3D સ્ટુડિયો",
       modeLowData: "લો-ડેટા",
+      buyerLogin: "ખરીદદાર લોગિન",
+      buyerLabel: "ખરીદદાર",
+      sellerLogin: "વિક્રેતા લોગિન",
+      sellerLabel: "વિક્રેતા",
+      editProfile: "ફેરફાર",
+      logout: "લોગઆઉટ",
       login: "લોગિન",
-      myProfile: "પ્રોફાઇલ અને ઓર્ડર",
+      myProfile: "મારી પ્રોફાઇલ અને ઓર્ડર",
       openStudio: "કારીગર સ્ટુડિયો ખોલો",
       yourStore: "તમારી દુકાન",
       roleBuyer: "ખરીદદાર",
       roleSeller: "વિક્રેતા",
-      editProfile: "ફેરફાર",
-      logout: "લોગઆઉટ",
-      addAccountBtn: "ખાતું ઉમેરો અથવા સાઇન ઇન કરો",
+      addAccountBtn: "નવું ખાતું ઉમેરો / સાઇન ઇન કરો",
       activeBadge: "સક્રિય",
       sellerDemoLabel: "વિક્રેતા ડેમો",
       lowDataTooltipOn: "લો-ડેટા ચાલુ (~1.8 MB બચ્યા) · 3D દૃશ્ય માટે બંધ કરો",
       lowDataTooltipOff: "3D દૃશ્ય ચાલુ · ~1.8 MB બચાવવા લો-ડેટા ચાલુ કરો",
     },
+    auth: {
+      eyebrow: "એકલ ખાતું પ્રવેશ · ખરીદદાર અને વિક્રેતા",
+      title: "કલાસેતુ AI પર સાઇન ઇન અથવા નોંધણી કરો",
+      subtitle:
+        "તમારા ખરીદદાર અથવા વિક્રેતા ખાતામાં ઇમેઇલ અને પાસવર્ડથી સાઇન ઇન કરો, અથવા નવું ખાતું બનાવો.",
+      tabSignIn: "સાઇન ઇન",
+      tabRegisterBuyer: "નવા ખરીદદાર તરીકે નોંધણી",
+      tabRegisterSeller: "નવા વિક્રેતા તરીકે નોંધણી",
+      emailLabel: "ઇમેઇલ સરનામું",
+      emailPlaceholder: "દા.ત., ananya@example.com",
+      passwordLabel: "પાસવર્ડ",
+      passwordPlaceholder: "પાસવર્ડ દાખલ કરો (ઓછામાં ઓછા 4 અક્ષર)",
+      signInBtn: "સાઇન ઇન કરો",
+      signInHint:
+        "તમારું ઇમેઇલ ખરીદદાર કે વિક્રેતા ખાતું છે તે આપમેળે ઓળખાઈ જશે.",
+      registerBuyerBtn: "નવા ખરીદદાર તરીકે નોંધણી કરો",
+      registerSellerBtn: "દુકાન નોંધો અને સ્ટુડિયોમાં જાઓ",
+      quickSwitchTitle: "ઝડપી ખાતું બદલો",
+      quickSwitchSubtitle:
+        "આ બ્રાઉઝરમાં નોંધાયેલા અથવા લોગિન કરેલા બધા ખાતા અહીં એક-ક્લિકમાં બદલવા માટે દેખાય છે.",
+      quickSwitchEmpty:
+        "હજુ સુધી કોઈ સાચવેલ ખાતું નથી. એક-ક્લિકમાં બદલવા માટે અહીં ખાતું ઉમેરો અથવા સાઇન ઇન કરો.",
+      quickSwitchBtn: "બદલો",
+      quickSwitchRemoveAria: "ઝડપી ખાતામાંથી દૂર કરો",
+      errorInvalidCreds:
+        "ખોટું ઇમેઇલ અથવા પાસવર્ડ. કૃપા કરીને સાચી વિગતો નાખો અથવા નવું ખાતું બનાવો.",
+      errorEmailExists:
+        "આ ઇમેઇલ સરનામું પહેલેથી નોંધાયેલ છે. કૃપા કરીને સાઇન ઇન કરો અથવા બીજું ઇમેઇલ વાપરો.",
+      errorEmailPasswordRequired:
+        "કૃપા કરીને માન્ય ઇમેઇલ સરનામું અને ઓછામાં ઓછા 4 અક્ષરનો પાસવર્ડ દાખલ કરો.",
+      sellerGateTitle: "પ્રકાશિત કરવા વિક્રેતા તરીકે નોંધણી કરો",
+      sellerGateDesc:
+        "કોઈપણ વ્યક્તિ કારીગર સ્ટુડિયોનો અનુભવ લઈ શકે છે, પરંતુ બજારમાં કૃતિ પ્રકાશિત કરવા માટે ચકાસાયેલ વિક્રેતા ખાતું જરૂરી છે.",
+      sellerGateRegisterBtn: "નવા વિક્રેતા તરીકે નોંધણી કરો",
+      sellerGateSignInBtn: "વિક્રેતા ખાતામાં સાઇન ઇન કરો",
+      sellerGateCloseBtn: "સ્ટુડિયો જોવાનું ચાલુ રાખો",
+    },
+    buyerProfile: {
+      eyebrow: "ખરીદદાર પ્રોફાઇલ અને લાઇવ ઓર્ડર ટ્રેકિંગ",
+      title: "મારું ખાતું અને ઓર્ડર ટ્રેકિંગ",
+      subtitle:
+        "તમારું સાચવેલું ડિલિવરી સરનામું સંભાળો અને દરેક હસ્તકલા પાર્સલની સ્થિતિ લાઇવ જુઓ.",
+      guardTitle: "માત્ર ખરીદદાર પ્રોફાઇલ અને ઓર્ડર ટ્રેકિંગ",
+      guardDesc:
+        "ઓર્ડર ઇતિહાસ અને ડિલિવરી વિગતો માત્ર ખરીદદાર લોગિન પછી જ દેખાય છે. કૃપા કરીને ખરીદદાર ખાતાથી સાઇન ઇન કરો.",
+      guardLoginBtn: "ખરીદદાર તરીકે સાઇન ઇન કરો",
+      detailsHeading: "સાચવેલી ડિલિવરી વિગતો",
+      emailReadonlyHint: "બધા ઓર્ડર સાથે જોડાયેલ અનન્ય ઇમેઇલ આઈડી",
+      saveChangesBtn: "ડિલિવરી ફેરફારો સાચવો",
+      savedToast: "તમારી ડિલિવરી વિગતો અપડેટ થઈ ગઈ!",
+      ordersHeading: "મારા ઓર્ડર અને 4-તબક્કા ટ્રેકિંગ",
+      ordersEmptyTitle: "હજુ સુધી કોઈ ઓર્ડર આપ્યો નથી",
+      ordersEmptyDesc:
+        "ગ્રામીણ કારીગરોની દુકાનો જુઓ અને તમારો પ્રથમ સીધો ઓર્ડર આપીને અહીં લાઇવ ટ્રેક કરો.",
+      exploreCta: "કારીગરોની દુકાનો જુઓ",
+      simulateNextBtn: "આગળની સ્થિતિ બતાવો",
+      orderDateLabel: "ઓર્ડર તારીખ",
+      trackingSteps: [
+        "ઓર્ડર પાક્કો થયો",
+        "કારીગર પેકિંગ કરી રહ્યા છે",
+        "ઇન્ડિયા પોસ્ટ દ્વારા રવાના",
+        "પહોંચી ગયું",
+      ],
+    },
+    dangerZone: {
+      title: "સાવચેતી વિભાગ",
+      buyerSectionDesc:
+        "આ બ્રાઉઝરમાંથી તમારી ખરીદદાર પ્રોફાઇલ, ઓર્ડર ઇતિહાસ અને ઝડપી ખાતું કાયમી રીતે દૂર કરો.",
+      removeBuyerBtn: "ખરીદદાર ખાતું દૂર કરો",
+      buyerModalTitle: "ખરીદદાર ખાતું કાયમી દૂર કરવું છે?",
+      buyerModalDesc:
+        "શું તમે ખરેખર તમારું ખરીદદાર ખાતું અને ઓર્ડર ઇતિહાસ કાયમી રીતે દૂર કરવા માંગો છો? આ ક્રિયા પાછી લઈ શકાશે નહીં.",
+      confirmRemoveBuyerBtn: "ખાતું દૂર કરવાની પુષ્ટિ કરો",
+      buyerRemovedToast: "તમારું ખાતું દૂર કરવામાં આવ્યું છે",
+      sellerSectionDesc:
+        "તમારી દુકાન અસ્થાયી રૂપે થોભાવો અથવા તમામ કૃતિઓ સાથે કાયમી કાઢી નાખો.",
+      removeSellerBtn: "દુકાન અને વિક્રેતા ખાતું કાઢી નાખો",
+      sellerModalTitle: "દુકાન કાયમી કાઢી નાખવી છે?",
+      sellerModalDesc:
+        "આ ક્રિયા પાછી લઈ શકાશે નહીં. તમારી તમામ કૃતિઓ, દુકાન અને વિક્રેતા ખાતું કાયમી દૂર થશે.",
+      confirmRemoveSellerBtn: "હા, દુકાન કાઢી નાખો",
+      sellerRemovedToast: "તમારી દુકાન અને વિક્રેતા ખાતું દૂર કરવામાં આવ્યું.",
+      cancelBtn: "રદ કરો",
+      dismissToastAria: "સૂચના બંધ કરો",
+    },
     yourStore: {
-      ...EN_BASE.yourStore,
       eyebrow: "વિક્રેતા સ્ટોર ડેશબોર્ડ · કારીગર વિશ્લેષણ",
       guardTitle: "માત્ર વિક્રેતા માટે દુકાન ડેશબોર્ડ",
       guardDesc:
@@ -4044,9 +4187,9 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       locationLabel: "ગામ અને રાજ્ય",
       locationPlaceholder: "દા.ત. ભુજ, ગુજરાત",
       analyticsHeading: "વેચાણ અને કામગીરી સ્ટુડિયો",
-      timeframeWeek: "આ અઠવાડિયે (7D)",
-      timeframeMonth: "આ મહિને (30D)",
-      timeframeYear: "આ વર્ષે (12M)",
+      timeframeWeek: "આ અઠવાડિયે (7 દિવસ)",
+      timeframeMonth: "આ મહિને (30 દિવસ)",
+      timeframeYear: "આ વર્ષે (12 મહિના)",
       kpiRevenueTitle: "કુલ આવક",
       kpiOrdersTitle: "કુલ ઓર્ડર",
       kpiViewsTitle: "દુકાન મુલાકાતીઓ અને ખરીદદારો",
@@ -4129,47 +4272,282 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       extraEarningsLabel: "વચેટિયા કરતા વધારાની કમાણી",
       themeLightAria: "બહારના પ્રકાશ મોડ પર સ્વિચ કરો",
       themeDarkAria: "ડાર્ક સ્ટુડિયો મોડ પર સ્વિચ કરો",
+      hoursShortLabel: "કલાક",
+      fairWageLabel: "યોગ્ય વેતન",
     },
-    dangerZone: {
-      ...EN_BASE.dangerZone,
-      title: "સાવચેતી વિભાગ (Danger Zone)",
-      sellerSectionDesc:
-        "તમારી દુકાન અસ્થાયી રૂપે થોભાવો અથવા તમામ કૃતિઓ સાથે કાયમી કાઢી નાખો.",
-      removeSellerBtn: "દુકાન અને વિક્રેતા ખાતું કાઢી નાખો",
-      sellerModalTitle: "દુકાન કાયમી કાઢી નાખવી છે?",
-      sellerModalDesc:
-        "આ ક્રિયા પાછી લઈ શકાશે નહીં. તમારી તમામ કૃતિઓ અને ખાતું દૂર થશે.",
-      confirmRemoveSellerBtn: "હા, દુકાન કાઢી નાખો",
-      sellerRemovedToast: "તમારી દુકાન અને વિક્રેતા ખાતું દૂર કરવામાં આવ્યું.",
-      cancelBtn: "રદ કરો",
-      dismissToastAria: "સૂચના બંધ કરો",
-    },
-    shops: {
-      ...EN_BASE.shops,
-      categories: {
-        all: "બધી હસ્તકલા",
-        terracotta: "માટીકામ અને ટેરાકોટા",
-        ceramics: "ગ્લેઝ્ડ સિરામિક",
-        handloom: "હાથશાળ અને રેશમ",
-        brass: "પિત્તળ અને ઢોકરા",
-        embroidery: "ભરતકામ અને આભલા",
-        bamboo: "વાંસ અને નેતર",
-        folk: "લોક કલા અને ચિત્ર",
-      },
-      lowDataActivePill: "લો-ડેટા મોડ ચાલુ · ~1.8 MB બચ્યા",
+    switcher: {
+      eyebrow: "દ્વિ-મોડ ઇકોસિસ્ટમ",
+      studioTitle: "કારીગર સ્ટુડિયો",
+      studioDesc: "વિક્રેતાઓ માટે ટાઇપિંગ વગર AI દુકાન અને યોગ્ય કિંમત સહાયક",
+      shopsTitle: "દુકાનો જુઓ",
+      shopsDesc: "ચકાસાયેલ ગ્રામીણ હસ્તકલા જૂથો શોધો અને સીધો ઓર્ડર આપો",
+      liveCountSuffix: "ચકાસાયેલ દુકાનો",
     },
     sliders: {
-      ...EN_BASE.sliders,
+      heroEyebrow: "સીધું ગ્રામીણ ભારતમાંથી · 3D હસ્તકલા બજાર",
+      heroHeadlineStart: "શોધો અસલ",
+      heroHeadlineAccent: "હાથે બનાવેલી હસ્તકલા",
+      heroSubtitle:
+        "ભારતભરના ગામડાના કારીગરોની લાઇવ કૃતિઓ અને ચકાસાયેલ દુકાનો જુઓ. કોઈપણ સ્લાઇડર પર કર્સર મૂકી રોકો અને સીધો ઓર્ડર આપો.",
+      verticalTitle: "લાઇવ હસ્તનિર્મિત કૃતિઓ",
+      verticalSubtitle: "આપમેળે ચાલતું સ્ટુડિયો પ્રદર્શન · રોકવા માટે કર્સર મૂકો",
+      shopsTitle: "ચકાસાયેલ ગ્રામીણ કારીગર દુકાનો",
+      shopsSubtitle: "દુકાનોનું સતત પ્રદર્શન · જોવા માટે કોઈપણ દુકાન પર ક્લિક કરો",
+      pauseHint: "કર્સરથી રોકેલ",
+      placeOrder: "ઓર્ડર કરો",
+      viewArtwork: "વિગતો જુઓ",
+      visitShop: "દુકાન જુઓ",
+      customStoreBadge: "નવી વિક્રેતા દુકાન",
+      workplacePhotoLabel: "કારીગરની કાર્યશાળા",
+      workPiecesLabel: "ખાસ હસ્તકલા કૃતિઓ",
+      aadhaarVerifiedBadge: "કારીગર ઓળખ ચકાસાયેલ",
+      materialSpecialtyLabel: "મુખ્ય સામગ્રી અને કળા",
+      artworksCountSuffix: "કૃતિઓ",
+      storeArtworksHeading: "આ દુકાનની હસ્તનિર્મિત કૃતિઓ",
       heroValueProp: "AI યોગ્ય કિંમત ચકાસાયેલ · ટાઇપિંગ વગર સ્થાનિક દુકાન · 92% સીધા SHG ને",
       lowDataTradeoffHint: "લો-ડેટા ચાલુ (~1.8 MB બચ્યા) · 3D દૃશ્ય માટે બંધ કરો",
     },
+    sellerLogin: {
+      eyebrow: "વિક્રેતા નોંધણી · નવી દુકાન બનાવો",
+      title: "તમારી કારીગર દુકાન નોંધાવો",
+      subtitle:
+        "દુકાનના ફોટા, સ્થાન, આધાર ચકાસણી અને UPI પેમેન્ટ સાથે તમારી ઓનલાઇન દુકાન બનાવો — અને સીધા AI સ્ટુડિયોમાં કૃતિઓ ઉમેરો.",
+      fullNameLabel: "કારીગરનું પૂરું નામ",
+      fullNamePlaceholder: "દા.ત., કમલા દેવી પ્રજાપતિ",
+      storeNameLabel: "દુકાન / જૂથનું નામ",
+      storeNamePlaceholder: "દા.ત., બાંકુરા માટીકલા સ્ટુડિયો",
+      workPieceNameLabel: "મુખ્ય કૃતિ / હસ્તકલા વિશેષતા",
+      workPieceNamePlaceholder: "દા.ત., હાથે રંગેલા માટીના દીવા",
+      shopPhotoLabel: "1. દુકાનનો ફોટો",
+      workplacePhotoLabel: "2. કાર્યશાળાનો ફોટો",
+      workPiecesPhotoLabel: "3. કૃતિઓના ફોટા (એકથી વધુ)",
+      uploadTap: "ફોટો અપલોડ કરો",
+      uploadMultiTap: "કૃતિઓના ફોટા ઉમેરો",
+      filesSelectedSuffix: "ફોટા તૈયાર",
+      aadhaarLabel: "આધાર નંબર (12 અંક)",
+      aadhaarPlaceholder: "XXXX XXXX 1234",
+      aadhaarHint: "કારીગરની ગોપનીયતા માટે ચકાસણી પછી આપમેળે છુપાવવામાં આવે છે.",
+      phoneLabel: "ફોન / WhatsApp નંબર",
+      phonePlaceholder: "10 અંકનો મોબાઇલ દા.ત. 9876543210",
+      upiLabel: "UPI આઈડી (સીધી ચુકવણી માટે)",
+      upiPlaceholder: "દા.ત., kamladevi@upi",
+      submitBtn: "દુકાન બનાવો અને આગળ વધો",
+      goToStudioBtn: "કારીગર સ્ટુડિયોમાં જાઓ",
+      validationRequired:
+        "કૃપા કરીને પૂરું નામ, દુકાનનું નામ, મુખ્ય કૃતિ, ફોન નંબર અને UPI આઈડી ભરો.",
+      validationAadhaar: "કૃપા કરીને સાચો 12 અંકનો આધાર નંબર દાખલ કરો.",
+      validationPhotos:
+        "કૃપા કરીને દુકાનનો ફોટો, કાર્યશાળાનો ફોટો અને ઓછામાં ઓછો એક કૃતિનો ફોટો અપલોડ કરો.",
+      cityLabel: "શહેર / ગામ / નગર",
+      cityPlaceholder: "તમારું શહેર, ગામ અથવા નગર લખો",
+      stateLabel: "રાજ્ય / કેન્દ્રશાસિત પ્રદેશ",
+      statePlaceholder: "રાજ્ય પસંદ કરો",
+      validationLocation:
+        "કૃપા કરીને નોંધણી પહેલાં તમારું શહેર/ગામ અને રાજ્ય પસંદ કરો.",
+    },
+    buyerLogin: {
+      eyebrow: "ખરીદદાર પ્રોફાઇલ · ઝડપી ચેકઆઉટ",
+      title: "ખરીદદાર લોગિન અને ડિલિવરી પ્રોફાઇલ",
+      subtitle:
+        "તમારું ડિલિવરી સરનામું એકવાર સાચવો જેથી દરેક ઓર્ડર વખતે વિગતો આપમેળે ભરાઈ જાય.",
+      fullNameLabel: "પૂરું નામ",
+      fullNamePlaceholder: "દા.ત., અનન્યા શર્મા",
+      phoneLabel: "ફોન નંબર",
+      phonePlaceholder: "10 અંકનો મોબાઇલ દા.ત. 9811223344",
+      addressLabel: "પૂરું ડિલિવરી સરનામું",
+      addressPlaceholder: "મકાન / ફ્લેટ નં., શેરી, વિસ્તાર, શહેર, પિન કોડ",
+      stateLabel: "રાજ્ય / કેન્દ્રશાસિત પ્રદેશ",
+      statePlaceholder: "રાજ્ય અથવા કેન્દ્રશાસિત પ્રદેશ પસંદ કરો",
+      submitBtn: "સાચવો અને ખરીદી ચાલુ રાખો",
+      validationRequired:
+        "કૃપા કરીને પૂરું નામ, 10 અંકનો ફોન નંબર, સરનામું અને રાજ્ય ભરો.",
+    },
+    placeOrder: {
+      eyebrow: "સીધું કારીગર ચેકઆઉટ",
+      title: "તમારો ઓર્ડર પાક્કો કરો",
+      subtitle:
+        "તમારી પસંદ કરેલી કૃતિ જુઓ, ડિલિવરી વિગતો ચકાસો કે તરત સુધારો અને ચુકવણીની રીત પસંદ કરો.",
+      backToBuyers: "ખરીદદાર પેજ પર પાછા",
+      summaryTitle: "ઓર્ડર સારાંશ",
+      quantityLabel: "જથ્થો",
+      unitPriceLabel: "એકમ કિંમત",
+      totalLabel: "કુલ ચૂકવવાની રકમ",
+      deliveryTitle: "ગ્રાહક ડિલિવરી વિગતો",
+      prefilledBadge: "ખરીદદાર પ્રોફાઇલમાંથી આપમેળે ભરાયેલ",
+      editableHint: "પુષ્ટિ કરતા પહેલાં બધી વિગતો અહીં તરત સુધારી શકાય છે.",
+      fullNameLabel: "પૂરું નામ",
+      phoneLabel: "ફોન નંબર",
+      addressLabel: "પૂરું ડિલિવરી સરનામું",
+      stateLabel: "રાજ્ય / કેન્દ્રશાસિત પ્રદેશ",
+      statePlaceholder: "રાજ્ય પસંદ કરો",
+      paymentTitle: "ચુકવણીની રીત પસંદ કરો",
+      paymentUpiTitle: "UPI (GPay / PhonePe / Paytm)",
+      paymentUpiDesc: "ઓર્ડર પાક્કો થતાં તરત શૂન્ય-ફી UPI ચુકવણી",
+      paymentCodTitle: "કેશ ઓન ડિલિવરી (COD)",
+      paymentCodDesc: "તમારું પાર્સલ ઘરે આવે ત્યારે રોકડા ચૂકવો",
+      paymentCardTitle: "ડેબિટ / ક્રેડિટ કાર્ડ / નેટબેંકિંગ",
+      paymentCardDesc: "સુરક્ષિત કાર્ડ અને બેંક ચુકવણી",
+      confirmBtn: "ઓર્ડર પાક્કો કરો",
+      validationRequired:
+        "કૃપા કરીને નામ, ફોન નંબર, પૂરું સરનામું અને રાજ્ય દાખલ કરો.",
+      confirmedBadge: "ઓર્ડર પાક્કો થયો",
+      confirmedTitle: "આભાર! તમારો ઓર્ડર પાક્કો થઈ ગયો છે",
+      confirmedSubtitle:
+        "તમારો હસ્તકલા ઓર્ડર સીધો કારીગર જૂથ પાસે નોંધાઈ ગયો છે.",
+      orderIdLabel: "ઓર્ડર આઈડી",
+      deliverToLabel: "ડિલિવરી સરનામું",
+      paymentUsedLabel: "ચુકવણીની રીત",
+      returnToBuyers: "ખરીદદાર પેજ પર પાછા જાઓ",
+      viewStorefront: "કૃતિની દુકાન જુઓ",
+      guestPromptTitle: "ઓર્ડર સુરક્ષિત રાખવા ખરીદદાર ઇમેઇલથી સાઇન ઇન કરો",
+      guestPromptDesc:
+        "તમારો ઓર્ડર ઇતિહાસ અને લાઇવ ટ્રેકિંગ સાચવવા માટે ઇમેઇલ અને પાસવર્ડથી સાઇન ઇન કરો અથવા નીચેના ખાતા પર સ્વિચ કરો.",
+      guestLoginBtn: "ખરીદદાર લોગિન / નોંધણી ખોલો",
+      guestOrDemoLabel: "અથવા તરત સાચવેલ ખરીદદાર ખાતા પર સ્વિચ કરો:",
+      duplicateGuardNote: "ડુપ્લિકેટ ઓર્ડર અને ડબલ-ક્લિક સુરક્ષા ચાલુ",
+      trackOrdersBtn: "મારી પ્રોફાઇલમાં ઓર્ડર લાઇવ ટ્રેક કરો",
+    },
+    hero: {
+      eyebrow: "સ્થાનિક ભાષા AI દુકાન અને યોગ્ય કિંમત સહાયક",
+      headlinePrefix: "કલાસેતુ",
+      headlineAccent: "AI",
+      subtitle:
+        "ભારતના 70 લાખ ગ્રામીણ કારીગરોને એક સાદા ફોટા અને 20 સેકન્ડની અવાજ નોંધથી યોગ્ય વેતનવાળી ઓનલાઇન દુકાન બનાવવામાં મદદ.",
+      languagePrompt: "અવાજ અને સમગ્ર એપની ભાષા પસંદ કરો",
+      ctaPrimary: "લાઇવ ડેમો અજમાવો",
+      ctaSecondary: "ખરીદદાર દુકાનો જુઓ",
+      stats: [
+        { value: "70 લાખ+ કારીગર", label: "64% મહિલા SHG જૂથ" },
+        { value: "ટાઇપિંગ વગર", label: "અવાજ + કેમેરા પ્રથમ" },
+        { value: "2.5× આવક વધારો", label: "યોગ્ય વેતન આધાર" },
+        { value: "30 હસ્તકલા", label: "ક્લસ્ટર કિંમત ડેટા" },
+      ],
+    },
+    story: {
+      eyebrow: "કલાસેતુ કેવી રીતે કામ કરે છે",
+      headlineStart: "ગામના આંગણેથી",
+      headlineHighlight: "રાષ્ટ્રીય બજાર સુધી",
+      subtitle:
+        "માટી, પિત્તળ, રેશમ અને લોકકલા સાથે ગ્રામીણ વિક્રેતાઓ માટે બનાવેલા ત્રણ સરળ પગલાં.",
+      cards: [
+        {
+          step: "1. ફોટો લો અને બોલો",
+          title: "એક ફોટો + 20 સેકન્ડનો અવાજ",
+          description:
+            "કારીગર એક ફોટો પાડે અને ગુજરાતી, હિન્દી, બંગાળી, મરાઠી, તમિલ કે અંગ્રેજીમાં બોલે — કોઈ ફોર્મ કે ટાઇપિંગ નહીં.",
+          badge: "સરળ ડિજિટલ અનુભવ",
+        },
+        {
+          step: "2. AI સ્ટુડિયો અને યોગ્ય કિંમત",
+          title: "સ્ટુડિયો ફિનિશ + યોગ્ય વેતન ગણતરી",
+          description:
+            "AI સ્ટુડિયો બેકગ્રાઉન્ડ, કળાની વાર્તા અને 30 ક્લસ્ટરના ડેટા પર આધારિત પારદર્શક યોગ્ય કિંમત તૈયાર કરે છે.",
+          badge: "2.5× આવકમાં વધારો",
+        },
+        {
+          step: "3. એક-ટેપ પ્રકાશન",
+          title: "દુકાન, WhatsApp અને ONDC",
+          description:
+            "સીધા કલાસેતુ દુકાનોમાં પ્રકાશિત કરો, લિંક ખોલો, WhatsApp પર શેર કરો અથવા ONDC JSON ડાઉનલોડ કરો.",
+          badge: "30 સેકન્ડમાં તૈયાર",
+        },
+      ],
+    },
     studio: {
-      ...EN_BASE.studio,
+      eyebrow: "ટાઇપિંગ વગર કારીગર કાર્યશાળા",
+      headlineStart: "ફોટો લો, બોલો અને પ્રકાશિત કરો",
+      headlineHighlight: "30 સેકન્ડમાં",
+      subtitle:
+        "તમારી કૃતિનો ફોટો અપલોડ કરો અથવા નીચેનો નમૂનો અજમાવો. લાઇવ Gemini AI અથવા ડેમો મોડમાં તરત કામ કરે છે.",
+      sampleTitle: "નમૂના કૃતિ અજમાવો (1-ક્લિક ડેમો)",
+      artisanLangTitle: "કારીગરની ભાષા",
+      samples: {
+        "sample-kutchi-shawl": {
+          label: "કચ્છી કાલા-કોટન શાલ",
+          subtitle: "ભુજોડી ખાડા-શાળ વણાટ · કચ્છ",
+        },
+        "sample-terracotta-diya": {
+          label: "ટેરાકોટા દીવા ગિફ્ટ બોક્સ",
+          subtitle: "16 હાથે રંગેલા માટીના દીવા · પોખરણ",
+        },
+        "sample-handloom-saree": {
+          label: "હાથશાળ સુતરાઉ સાડી",
+          subtitle: "ખાડા-શાળ જામદાની વણાટ · ફુલિયા",
+        },
+        "sample-embroidered-potli": {
+          label: "ભરતકામ કરેલી પોટલી",
+          subtitle: "આભલા અને જરીકામ રેશમી પાઉચ · કચ્છ",
+        },
+      },
+      step1Title: "1. કૃતિનો ફોટો પાડો અથવા અપલોડ કરો",
+      badgeSampleReady: "નમૂના ફોટો તૈયાર",
+      badgeRuralCompressed: "મોબાઇલ માટે કોમ્પ્રેસ કરેલ",
+      badgeImageReady: "ફોટો તૈયાર",
+      changePhoto: "ફોટો બદલો",
+      uploadTap: "ફોટો પાડવા અથવા અપલોડ કરવા ટેપ કરો",
+      uploadSub: "ઓછા ઇન્ટરનેટ માટે આપમેળે નાનો ફોટો બને છે",
+      localCutoutToggle: "બ્રાઉઝર AI બેકગ્રાઉન્ડ હટાવો (મફત સ્ટુડિયો)",
+      step2Title: "2. તમારી કૃતિ વિશે બોલો",
+      voiceNoteLength: "15–30 સેકન્ડની અવાજ નોંધ",
+      recordingPrefix: "રેકોર્ડિંગ ચાલુ છે...",
+      recordingHint:
+        "તમે શું બનાવ્યું, કઈ સામગ્રી વાપરી, કેટલા કલાક લાગ્યા અને સ્થાનિક ભાવ બોલો. પૂરું થતાં રોકો પર ટેપ કરો.",
+      voiceRecordedPrefix: "અવાજ નોંધ સાચવાઈ",
+      deleteAudio: "કાઢી નાખો",
+      tapMicPrefix: "બોલવા માટે માઇક દબાવો",
+      voiceExample:
+        'ઉદાહરણ: "મેં 12 માટીના દીવા 4.5 કલાકમાં બનાવ્યા અને સ્થાનિક બજારમાં ₹220માં વેચું છું."',
+      micUnavailable:
+        "આ બ્રાઉઝરમાં માઇક ઉપલબ્ધ નથી. નીચેના ખાનામાં લખીને ઉમેરો.",
+      micDenied:
+        "માઇક પરવાનગી મળી નથી. નીચેના ખાનામાં લખીને સુધારી શકો છો.",
+      textNoteLabel:
+        "અવાજ લેખન / વૈકલ્પિક નોંધ (માઇક અથવા નમૂના સાથે ટાઇપિંગ જરૂરી નથી)",
+      textNotePlaceholder:
+        "વૈકલ્પિક: સામગ્રી, લાગેલા કલાક અને સ્થાનિક વેચાણ કિંમત લખો...",
+      artisanNameLabel: "કારીગર / SHG જૂથનું નામ (વૈકલ્પિક)",
+      artisanNamePlaceholder: "દા.ત., કમલા દેવી પ્રજાપતિ (માઁ દુર્ગા SHG)",
+      whatsappLabel: "કારીગર WhatsApp નંબર (સીધા ઓર્ડર માટે)",
+      whatsappPlaceholder: "10 અંકનો મોબાઇલ દા.ત. 9876543210",
+      upiLabel: "UPI આઈડી (વૈકલ્પિક, સીધી ચુકવણી માટે)",
+      upiPlaceholder: "દા.ત. kamladevi@okaxis",
+      voiceHeardLabel: "AI એ અવાજ / નોંધમાંથી સાંભળ્યું",
+      errorNoPhoto:
+        "કૃપા કરીને ફોટો અપલોડ કરો અથવા કોઈ નમૂના કૃતિ બટન દબાવો.",
+      errorInvalidFile: "કૃપા કરીને JPG, PNG અથવા WebP ફોટો અપલોડ કરો.",
+      errorReadImage: "ફોટો વાંચી શકાયો નથી. બીજો ફોટો અજમાવો.",
+      errorGenerate: "દુકાન બનાવવામાં ભૂલ થઈ. કૃપા કરીને ફરી પ્રયાસ કરો.",
+      ctaGenerate: "મારી દુકાન બનાવો",
+      progressStages: [
+        "અવાજ સાંભળીને કૃતિ ઓળખી રહ્યા છીએ...",
+        "ફોટો સાફ કરીને સ્ટુડિયો બેકગ્રાઉન્ડ બનાવી રહ્યા છીએ...",
+        "યોગ્ય વેતન મુજબ કિંમત ગણી રહ્યા છીએ...",
+      ],
+      modeLiveGemini: "Gemini 4 Hydrogen · લાઇવ મલ્ટિમોડલ AI",
+      modeDemoGrounded: "ડેમો મોડ · ચકાસાયેલ હસ્તકલા બેન્ચમાર્ક",
+      clusterPrefix: "ક્લસ્ટર",
+      regenerate: "ફરી બનાવો",
+      listingTitle: "બહુભાષી ખરીદદાર કેટલોગ વિગત",
+      listingSubtitle:
+        "આપમેળે અનુવાદિત શીર્ષક, કળા વાર્તા અને SEO કીવર્ડ્સ",
+      tabEnglish: "English",
+      tabHindi: "हिन्दी",
+      publishHeading: "એક-ટેપ પ્રકાશન અને શેર",
+      publishSubheading:
+        "સીધા કલાસેતુ દુકાનોમાં પ્રકાશિત કરો, લિંક ખોલો અથવા WhatsApp અને ONDC પર શેર કરો",
+      copyLink: "દુકાન લિંક કોપી કરો",
+      copiedLink: "લિંક કોપી થઈ ગઈ!",
+      btnPublishShops: "કલાસેતુ દુકાનોમાં પ્રકાશિત કરો",
+      btnPublishedShops: "લાઇવ થયું! દુકાનો જુઓ",
+      btnViewInShops: "દુકાનોમાં જુઓ",
+      btnOpenStorefront: "પબ્લિક દુકાન ખોલો",
+      btnShareWhatsapp: "WhatsApp પર શેર કરો",
+      btnExportOndc: "ONDC JSON નિકાસ",
       publishingAsPrefix: "પ્રકાશિત થાય છે:",
       previewPublishingPrefix: "પ્રીવ્યુ મોડ · ડેમો:",
       shgVerifiedBadge: "SHG ચકાસાયેલ",
       tryKutchiShawlBtn: "નમૂના કૃતિ જુઓ (કચ્છી શાલ)",
-      speechListeningLive: "લાઇવ અવાજ લેખન ચાલુ છે...",
+      speechListeningLive: "લાઇવ અવાજ લેખન ચાલુ છે — સ્વાભાવિક રીતે બોલો...",
       speechLiveFallback: "ઓડિયો રેકોર્ડર બેકઅપ — નીચે સુધારી શકો છો.",
       careInstructionsTitle: "સંભાળ સૂચનાઓ",
       smartTagsTitle: "સ્માર્ટ ઓટો-ટેગ્સ",
@@ -4185,7 +4563,15 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       exploreMarketplaceBtn: "બજારમાં જુઓ →",
     },
     slider: {
-      ...EN_BASE.slider,
+      heading: "AI ફોટો સ્ટુડિયો",
+      whiteCatalog: "શુદ્ધ સફેદ કેટલોગ",
+      warmStudio: "વોર્મ સ્ટુડિયો બેકગ્રાઉન્ડ",
+      rawBadge: "અસલી ફોન ફોટો",
+      removeBgBadge: "REMOVE.BG + AI સ્ટુડિયો",
+      localAiCutoutBadge: "બ્રાઉઝર AI કટઆઉટ + સ્ટુડિયો",
+      studioEnhancedBadge: "AI સ્ટુડિયો ફિનિશ",
+      before: "પહેલાં",
+      after: "પછી",
       backdropTerracotta: "વોર્મ ટેરાકોટા",
       backdropLinen: "મિનિમલ લિનન",
       backdropDaylight: "કુદરતી દિવસનો પ્રકાશ",
@@ -4194,7 +4580,25 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       authenticityBadge: "હાથવણાટની રચના અને કુદરતી સુંદરતા જાળવે છે",
     },
     fairPrice: {
-      ...EN_BASE.fairPrice,
+      heading: "યોગ્ય કિંમત કો-પાયલટ",
+      recommendedFloorSuffix: "ભલામણ કરેલ યોગ્ય કિંમત",
+      fairUpliftSuffix: "યોગ્ય વધારો",
+      localPriceLabel: "સામાન્ય સ્થાનિક હાટ / વચેટિયા કિંમત",
+      kalasetuFloorLabel: "કલાસેતુ યોગ્ય કિંમત (સામગ્રી + યોગ્ય વેતન)",
+      urbanBenchmarkLabel: "શહેરી D2C અને તહેવાર બજાર ભાવ",
+      materialsLabel: "સામગ્રી",
+      perHourSuffix: "/કલાક",
+      fairFloorLabel: "યોગ્ય કિંમત",
+      seasonalTipPrefix: "મોસમી માંગ સૂચન",
+      listenBtnPrefix: "મારી ભાષામાં સાંભળો",
+      stopBtnPrefix: "અવાજ રોકો",
+      ttsUnsupported: "આ બ્રાઉઝરમાં અવાજ સુવિધા ઉપલબ્ધ નથી.",
+      ttsUnavailable: "આ ઉપકરણમાં ભાષા અવાજ ઉપલબ્ધ નથી.",
+      adjustHoursLabel: "મહેનતના કલાક બદલો",
+      askingPriceLabel: "તમારી માગેલી કિંમત",
+      belowFloorWarning: "યોગ્ય વેતન કરતા ઓછું છે — ઓછામાં ઓછું રાખો",
+      resetRecommended: "યોગ્ય ભાવ મૂકો",
+      neuralTtsBadge: "જેમિની અવાજ",
       line1Label: "કાચો માલ + કારીગર મહેનત",
       line1SubPrefix: "પ્રાદેશિક યોગ્ય વેતન ધોરણ",
       line2Label: "સીધી શિપિંગ અને પ્લેટફોર્મ ખર્ચ (8%)",
@@ -4204,11 +4608,142 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       acceptFairPriceBtn: "યોગ્ય કિંમત સ્વીકારો",
       fairPriceAcceptedBadge: "યોગ્ય કિંમત સ્વીકારાઈ",
     },
+    ondcModal: {
+      title: "ONDC Beckn કેટલોગ JSON",
+      subtitle: "ઓપન નેટવર્ક ફોર ડિજિટલ કોમર્સ v1.2.0 વિક્રેતા ડેટા",
+      downloadBtn: ".json ડાઉનલોડ કરો",
+      copyBtn: "ONDC JSON કોપી કરો",
+      copiedBtn: "ONDC ડેટા કોપી થયો",
+    },
+    shops: {
+      eyebrow: "બધી હસ્તકલા અને દુકાનોની યાદી",
+      headlineStart: "શોધો અને પસંદ કરો",
+      headlineHighlight: "કારીગર હસ્તકલા",
+      subtitle:
+        "શ્રેણી, કિંમત અથવા ગામ, સામગ્રી અને દુકાનના નામથી હસ્તકલા શોધો.",
+      searchPlaceholder: "કૃતિ, કારીગર/SHG નામ, સામગ્રી અથવા રાજ્ય શોધો...",
+      clearSearch: "સાફ કરો",
+      fairVerifiedOnly: "100% અસલ હસ્તકલા",
+      priceAll: "બધી કિંમતો",
+      priceUnder1000: "₹1,000 થી ઓછી",
+      price1000to2500: "₹1,000 – ₹2,500",
+      priceAbove2500: "₹2,500 થી વધુ",
+      showingPrefix: "બતાવી રહ્યા છીએ",
+      showingSuffix: "હસ્તનિર્મિત કૃતિઓ",
+      publishedToastTitle: "તમારી કૃતિ કલાસેતુ દુકાનોમાં લાઇવ છે!",
+      publishedToastDesc:
+        "ખરીદદારો હવે તમારી કૃતિ જોઈને સીધો ઓર્ડર આપી શકે છે.",
+      clearAll: "બધું સાફ કરો",
+      activeFiltersLabel: "લાગુ ફિલ્ટર:",
+      tagChipSearchPrefix: "શોધ:",
+      tagChipCategoryPrefix: "શ્રેણી:",
+      tagChipPricePrefix: "કિંમત:",
+      tagChipTagPrefix: "ટેગ:",
+      quickTagHeading: "કળા ટેગ્સ",
+      sliderPrev: "અગાઉની કૃતિ",
+      sliderNext: "આગળની કૃતિ",
+      sliderPause: "રોકો",
+      sliderResume: "ચલાવો",
+      lowDataActivePill: "લો-ડેટા મોડ ચાલુ · ~1.8 MB બચ્યા",
+      trustTitle: "સીધા ઓર્ડર કેવી રીતે કામ કરે છે",
+      trustPillars: [
+        {
+          title: "ગામડામાંથી સીધી રવાનગી",
+          desc: "ચકાસાયેલ ગ્રામીણ કાર્યશાળા અથવા મહિલા SHG જૂથમાંથી સીધું પેકિંગ અને શિપિંગ.",
+        },
+        {
+          title: "GI અને યોગ્ય વેતન ચકાસાયેલ",
+          desc: "કાચા માલના ખર્ચ અને કારીગરના યોગ્ય મહેનતાણા પર આધારિત પારદર્શક કિંમત.",
+        },
+        {
+          title: "UPI અને કેશ ઓન ડિલિવરી તૈયાર",
+          desc: "શૂન્ય-ફી UPI, કાર્ડ અથવા COD સાથે 4-તબક્કા ઇન્ડિયા પોસ્ટ લાઇવ ટ્રેકિંગ.",
+        },
+      ],
+      categories: {
+        all: "બધી હસ્તકલા",
+        terracotta: "માટીકામ અને ટેરાકોટા",
+        ceramics: "ગ્લેઝ્ડ સિરામિક",
+        handloom: "હાથશાળ અને રેશમ",
+        brass: "પિત્તળ અને ઢોકરા",
+        embroidery: "ભરતકામ અને આભલા",
+        bamboo: "વાંસ અને નેતર",
+        folk: "લોક કલા અને ચિત્ર",
+      },
+      badgeNew: "નવું",
+      badgeFairVerified: "અસલ હસ્તકલા",
+      visitShop: "દુકાન જુઓ",
+      placeOrder: "ઓર્ડર કરો",
+      quickPreview: "ઝડપી દૃશ્ય",
+      noResultsTitle: "મેળ ખાતી કોઈ હસ્તકલા મળી નથી",
+      noResultsDesc:
+        "શોધ સાફ કરીને અથવા બીજી શ્રેણી પસંદ કરીને ફરી પ્રયાસ કરો.",
+      resetFilters: "ફિલ્ટર રીસેટ કરો",
+      drawerTitle: "ચકાસાયેલ કારીગર દુકાન",
+      drawerStoryHeading: "કળા વારસો અને વાર્તા",
+      drawerMaterialsHeading: "અસલ હસ્તકલા સામગ્રી",
+      drawerWhatsappCta: "WhatsApp પર વાત કરો",
+      drawerFullPageCta: "પૂરું દુકાન પેજ ખોલો",
+      drawerClose: "બંધ કરો",
+      aiReviewHeading: "AI ગુણવત્તા અને યોગ્ય કિંમત સમીક્ષા",
+    },
+    fairPricingDrawer: {
+      badgeAiDrafted: "AI એ આ યાદી કેવી રીતે બનાવી",
+      aiDraftDescLive:
+        "Gemini મલ્ટિમોડલ કૃતિ તપાસ અને સ્થાનિક અવાજ નોંધમાંથી તૈયાર.",
+      aiDraftDescGrounded:
+        "30 ક્લસ્ટરની સામગ્રી અને યોગ્ય વેતન ડેટાના આધારે કલાસેતુ AI દ્વારા તૈયાર.",
+      payoutShareTitle: "કારીગરને મળતો અંદાજિત હિસ્સો",
+      payoutDirectBadge: "સીધા કારીગર SHG ને",
+      middlemanCompare: "વચેટિયા બજારમાં ~38% ની સરખામણીમાં",
+      rawMaterialLabel: "કાચો માલ અંદાજ",
+      craftLaborLabel: "હસ્તકલા મહેનત અંદાજ",
+      recommendedFloorLabel: "યોગ્ય કિંમત",
+      urbanCompareLabel: "શહેરી D2C સરખામણી",
+      toggleBreakdownOpen: "યોગ્ય કિંમત કો-પાયલટ વિગત",
+    },
     storefront: {
-      ...EN_BASE.storefront,
       backToBuyers: "ખરીદદાર પેજ પર પાછા",
       backToStudio: "સ્ટુડિયો પર પાછા",
       exploreShops: "દુકાનો જુઓ",
+      verifiedHeader: "ચકાસાયેલ કલાસેતુ કારીગર દુકાન",
+      shareLink: "લિંક શેર કરો",
+      copiedLink: "લિંક કોપી થઈ",
+      loadingText: "ચકાસાયેલ કારીગર દુકાન લોડ થઈ રહી છે...",
+      notFoundTitle: "દુકાન મળી નથી",
+      notFoundDesc:
+        "આ કૃતિ હંગામી ડેમો સ્ટોરેજમાંથી દૂર થઈ હોઈ શકે છે. 30 સેકન્ડમાં નવી દુકાન બનાવો.",
+      createInStudio: "કલાસેતુ સ્ટુડિયોમાં બનાવો",
+      handmadeBadge: "100% અસલ હસ્તકલા",
+      photoWarm: "વોર્મ સ્ટુડિયો",
+      photoWhite: "સફેદ કેટલોગ",
+      photoRaw: "અસલી ફોટો",
+      craftedByPrefix: "નિર્માતા",
+      directBadge: "સીધું કારીગર દુકાનમાંથી",
+      heritageHeading: "કળા વારસો અને વાર્તા",
+      listenStory: "વાર્તા સાંભળો",
+      stopAudio: "અવાજ રોકો",
+      placeOrderCta: "ઓર્ડર કરો",
+      whatsappCta: "WhatsApp પર કારીગરને પૂછો",
+      shippingFootnotePrefix: "સીધું ગ્રામીણ કાર્યશાળામાંથી · રવાનગી:",
+    },
+    footer: {
+      clusters: [
+        "પોખરણ ટેરાકોટા",
+        "ખુર્જા ગ્લેઝ્ડ સિરામિક",
+        "ચંદેરી જરી રેશમ",
+        "પોચમપલ્લી ઇકત",
+        "મુરાદાબાદ પિત્તળ",
+        "બાડમેર આભલા ભરતકામ",
+        "બરપેટા વાંસ અને નેતર",
+        "રઘુરાજપુર લોક કલા",
+      ],
+      creditTitle: "કલાસેતુ AI",
+      creditDesc:
+        "એડેપ્ટિક્સ 2026 ઓપન ઇનોવેશન હેકાથોન માટે નિર્મિત (ગ્રામીણ વિકાસ અને આર્થિક સશક્તિકરણમાં AI)",
+      diyaLink: "દીવા દુકાન",
+      sareeLink: "સાડી દુકાન",
+      potliLink: "પોટલી દુકાન",
     },
   },
 };

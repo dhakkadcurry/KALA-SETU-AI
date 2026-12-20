@@ -172,9 +172,12 @@ export default function ArtisanPrototypeStudio({
   const [progressStage, setProgressStage] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [listing, setListing] = useState<GeneratedListing | null>(null);
-  const [activeListingTab, setActiveListingTab] = useState<
-    "en" | "hi" | "regional"
-  >("en");
+  const [activeListingTabOverride, setActiveListingTabOverride] = useState<
+    "en" | "hi" | "regional" | null
+  >(null);
+  const activeListingTab: "en" | "hi" | "regional" =
+    activeListingTabOverride ??
+    (language === "hi" ? "hi" : language === "en" ? "en" : "regional");
   const [ondcModalOpen, setOndcModalOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [publishedShopId, setPublishedShopId] = useState<string | null>(null);
@@ -538,6 +541,9 @@ export default function ArtisanPrototypeStudio({
           listingData.listing.careInstructions ??
           samplePresetMatch?.careInstructions ??
           "Wipe or clean gently with a soft dry cloth. Store in a cool, dry place away from direct moisture.",
+        careInstructionsByLanguage:
+          listingData.listing.careInstructionsByLanguage ??
+          samplePresetMatch?.careInstructionsByLanguage,
         giTagEligible:
           listingData.listing.giTagEligible ??
           samplePresetMatch?.giTagEligible ??
@@ -546,6 +552,12 @@ export default function ArtisanPrototypeStudio({
           listingData.listing.giTagLabel ??
           samplePresetMatch?.giTagLabel ??
           `GI-Tag Cluster · ${listingData.listing.cluster.split(",")[0]}`,
+        giTagLabelByLanguage:
+          listingData.listing.giTagLabelByLanguage ??
+          samplePresetMatch?.giTagLabelByLanguage,
+        aiReview: listingData.listing.aiReview,
+        aiReviewByLanguage: listingData.listing.aiReviewByLanguage,
+        voiceSummaryByLanguage: listingData.listing.voiceSummaryByLanguage,
         craftTechnique:
           listingData.listing.craftTechnique ??
           samplePresetMatch?.craftTechnique ??
@@ -564,9 +576,7 @@ export default function ArtisanPrototypeStudio({
       const saved = await persistStorefront(finalListing);
 
       setListing(saved.listing);
-      setActiveListingTab(
-        language === "hi" ? "hi" : language === "en" ? "en" : "regional"
-      );
+      setActiveListingTabOverride(null);
 
       setTimeout(() => {
         resultsRef.current?.scrollIntoView({
@@ -737,11 +747,17 @@ export default function ArtisanPrototypeStudio({
       ? `${compressionMeta.fromKb} KB → ${compressionMeta.toKb} KB · ${t.studio.badgeRuralCompressed}`
       : `${compressionMeta.toKb ?? 0} KB · ${t.studio.badgeImageReady}`;
 
+  const defaultGuestStore = SEEDED_SHOP_STORES[0];
+  const defaultGuestLoc = defaultGuestStore?.localizedShop?.[language];
   const publishingContextLabel = seller
-    ? `${t.studio.publishingAsPrefix} ${seller.storeName} (${
-        seller.location || "Bhuj, Gujarat"
-      })`
-    : `${t.studio.previewPublishingPrefix} Kutch Loom Collective (Bhuj, Gujarat)`;
+    ? `${t.studio.publishingAsPrefix} ${seller.storeName}${
+        seller.location ? ` (${seller.location})` : ""
+      }`
+    : `${t.studio.previewPublishingPrefix} ${
+        defaultGuestLoc?.shopName ?? defaultGuestStore?.shopName ?? "Kutch Loom Collective"
+      } (${
+        defaultGuestLoc?.villageState ?? defaultGuestStore?.villageState ?? "Bhuj, Gujarat"
+      })`;
 
   return (
     <section
@@ -842,7 +858,7 @@ export default function ArtisanPrototypeStudio({
                     }}
                     className="rounded-lg border border-white/15 bg-[#141312]/80 px-2.5 py-1 text-[11px] font-medium text-[#faf7f2]/85 hover:border-[#f08046]"
                   >
-                    {art.productTitle}
+                    {art.localizedMeta?.[language]?.title ?? art.productTitle}
                   </button>
                 ))}
               </div>
@@ -1237,7 +1253,31 @@ export default function ArtisanPrototypeStudio({
         </div>
 
         {/* GENERATED STUDIO RESULTS */}
-        {listing && (
+        {listing &&
+          (() => {
+            const activeVoiceScript =
+              listing.voiceSummaryByLanguage?.[language] ??
+              listing.voiceSummaryScript;
+            const activeCareInstructions =
+              listing.careInstructionsByLanguage?.[language] ??
+              listing.careInstructions;
+            const activeGiTagLabel =
+              listing.giTagLabelByLanguage?.[language] ??
+              listing.giTagLabel ??
+              t.studio.giTagEligibleBadge;
+            const activeAiReview =
+              listing.aiReviewByLanguage?.[language] ?? listing.aiReview;
+            const activeSeasonalTip =
+              listing.pricing.seasonalDemandTipByLanguage?.[language] ??
+              listing.pricing.seasonalDemandTip;
+            const activeHeaderTitle =
+              listing.translations.byLanguage?.[language]?.title ??
+              (language === "hi"
+                ? listing.translations.hi.title
+                : listing.translations.en.title) ??
+              listing.productTitle;
+
+            return (
           <div
             ref={resultsRef}
             className="mt-12 border-t border-[#e2c48d]/20 pt-10 space-y-8"
@@ -1256,7 +1296,7 @@ export default function ArtisanPrototypeStudio({
                   </span>
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#faf7f2] pt-1">
-                  {listing.productTitle}
+                  {activeHeaderTitle}
                 </h3>
                 {listing.voiceTranscript && (
                   <p className="text-xs text-[#faf7f2]/70">
@@ -1290,7 +1330,7 @@ export default function ArtisanPrototypeStudio({
                   className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-300"
                 >
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  {listing.giTagLabel || t.studio.giTagEligibleBadge}
+                  {activeGiTagLabel}
                 </span>
               )}
               <span className="rounded-full border border-[#e2c48d]/30 bg-[#1c1a18] px-3 py-1 text-[11px] font-medium text-[#faf7f2]/85">
@@ -1313,7 +1353,7 @@ export default function ArtisanPrototypeStudio({
                 {listing.photos && (
                   <BeforeAfterSlider
                     photos={listing.photos}
-                    title={listing.productTitle}
+                    title={activeHeaderTitle}
                   />
                 )}
               </div>
@@ -1322,7 +1362,8 @@ export default function ArtisanPrototypeStudio({
                 <FairPriceCard
                   pricing={listing.pricing}
                   laborHours={listing.estimatedLaborHours}
-                  voiceSummaryScript={listing.voiceSummaryScript}
+                  voiceSummaryScript={activeVoiceScript}
+                  seasonalTipOverride={activeSeasonalTip}
                   customAskingPrice={listing.customAskingPrice}
                   onAdjustPricing={handleAdjustPricing}
                 />
@@ -1334,6 +1375,20 @@ export default function ArtisanPrototypeStudio({
                   collapsible
                   defaultOpen
                 />
+                {activeAiReview && (
+                  <div
+                    data-testid="studio-ai-review-card"
+                    className="rounded-2xl border border-[#e2c48d]/30 bg-gradient-to-br from-[#f08046]/12 via-[#141312]/90 to-[#e2c48d]/10 p-4 space-y-2"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e2c48d]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#f08046] shrink-0" />
+                      <span>{t.shops.aiReviewHeading}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#faf7f2]/88">
+                      {activeAiReview}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -1352,7 +1407,7 @@ export default function ArtisanPrototypeStudio({
                 <div className="inline-flex rounded-xl border border-white/15 bg-[#1c1a18] p-1">
                   <button
                     type="button"
-                    onClick={() => setActiveListingTab("en")}
+                    onClick={() => setActiveListingTabOverride("en")}
                     className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold transition-all ${
                       activeListingTab === "en"
                         ? "bg-[#f08046] text-[#141312]"
@@ -1363,7 +1418,7 @@ export default function ArtisanPrototypeStudio({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveListingTab("hi")}
+                    onClick={() => setActiveListingTabOverride("hi")}
                     className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold transition-all ${
                       activeListingTab === "hi"
                         ? "bg-[#f08046] text-[#141312]"
@@ -1372,17 +1427,19 @@ export default function ArtisanPrototypeStudio({
                   >
                     {t.studio.tabHindi}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveListingTab("regional")}
-                    className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold transition-all ${
-                      activeListingTab === "regional"
-                        ? "bg-[#f08046] text-[#141312]"
-                        : "text-[#faf7f2]/75 hover:text-[#faf7f2]"
-                    }`}
-                  >
-                    {langMeta.nativeLabel}
-                  </button>
+                  {language !== "en" && language !== "hi" && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveListingTabOverride("regional")}
+                      className={`min-h-[40px] rounded-lg px-3.5 text-xs font-semibold transition-all ${
+                        activeListingTab === "regional"
+                          ? "bg-[#f08046] text-[#141312]"
+                          : "text-[#faf7f2]/75 hover:text-[#faf7f2]"
+                      }`}
+                    >
+                      {langMeta.nativeLabel}
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -1404,7 +1461,7 @@ export default function ArtisanPrototypeStudio({
                       listing.translations.regional.description}
                 </p>
 
-                {listing.careInstructions && (
+                {activeCareInstructions && (
                   <div
                     data-testid="studio-care-instructions"
                     className="rounded-xl border border-[#e2c48d]/20 bg-[#141312]/70 px-3.5 py-2.5 text-xs text-[#faf7f2]/80"
@@ -1412,7 +1469,7 @@ export default function ArtisanPrototypeStudio({
                     <span className="font-bold text-[#e2c48d]">
                       {t.studio.careInstructionsTitle}:{" "}
                     </span>
-                    {listing.careInstructions}
+                    {activeCareInstructions}
                   </div>
                 )}
 
@@ -1564,7 +1621,8 @@ export default function ArtisanPrototypeStudio({
               )}
             </div>
           </div>
-        )}
+            );
+          })()}
       </div>
 
       {listing?.ondcPayload && (

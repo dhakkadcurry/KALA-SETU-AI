@@ -49,6 +49,8 @@ export interface SellerProfile {
   aadhaarLast4: string;
   phone: string;
   upiId: string;
+  city?: string;
+  state?: string;
   location?: string;
   createdAt: string;
 }
@@ -80,6 +82,8 @@ export interface StoreOverride {
   workPieceName?: string;
   phone?: string;
   upiId?: string;
+  city?: string;
+  state?: string;
   location?: string;
   shopPhoto?: string;
   workplacePhoto?: string;
@@ -198,6 +202,8 @@ export interface HandicraftBenchmark {
   urbanD2cPriceRange: { min: number; max: number };
   seasonalPeak: string;
   seasonalDemandTip: string;
+  seasonalPeakByLanguage?: Partial<Record<SupportedLanguage, string>>;
+  seasonalDemandTipByLanguage?: Partial<Record<SupportedLanguage, string>>;
 }
 
 export interface TranslationBlock {
@@ -215,6 +221,8 @@ export interface PricingBreakdown {
   upliftPercent: number;
   seasonalPeak: string;
   seasonalDemandTip: string;
+  seasonalPeakByLanguage?: Partial<Record<SupportedLanguage, string>>;
+  seasonalDemandTipByLanguage?: Partial<Record<SupportedLanguage, string>>;
 }
 
 export interface StudioPhotos {
@@ -239,9 +247,13 @@ export interface GeneratedListing {
   localPriceMentioned: number;
   craftStory: string;
   careInstructions?: string;
+  careInstructionsByLanguage?: Partial<Record<SupportedLanguage, string>>;
   giTagEligible?: boolean;
   giTagLabel?: string;
+  giTagLabelByLanguage?: Partial<Record<SupportedLanguage, string>>;
   craftTechnique?: string;
+  aiReview?: string;
+  aiReviewByLanguage?: Partial<Record<SupportedLanguage, string>>;
   seoTags: string[];
   translations: {
     en: TranslationBlock;
@@ -258,6 +270,7 @@ export interface GeneratedListing {
   customAskingPrice?: number;
   outOfStock?: boolean;
   voiceSummaryScript: string;
+  voiceSummaryByLanguage?: Partial<Record<SupportedLanguage, string>>;
   voiceTranscript?: string;
   artisanName: string;
   artisanPhone?: string;
@@ -285,6 +298,7 @@ export interface ShopListing extends GeneratedListing {
       artisanName: string;
       stateLocation: string;
       seasonalTip: string;
+      aiReview?: string;
     }
   >;
 }
@@ -300,8 +314,11 @@ export interface SampleCraftPreset {
   localPrice: number;
   laborHours: number;
   careInstructions?: string;
+  careInstructionsByLanguage?: Partial<Record<SupportedLanguage, string>>;
   giTagEligible?: boolean;
   giTagLabel?: string;
+  giTagLabelByLanguage?: Partial<Record<SupportedLanguage, string>>;
   craftTechnique?: string;
+  aiReviewByLanguage?: Partial<Record<SupportedLanguage, string>>;
   transcripts: Record<SupportedLanguage, string>;
 }

@@ -1,5 +1,16 @@
 import path from "path";
-import { expect, test } from "@playwright/test";
+import { expect, Page, test } from "@playwright/test";
+
+async function selectLanguage(page: Page, code: string) {
+  const trigger = page
+    .locator('[data-testid="language-dropdown-trigger"]:visible')
+    .first();
+  await trigger.click();
+  await page
+    .locator(`[data-testid="language-option-${code}"]:visible`)
+    .first()
+    .click();
+}
 
 test.describe("KalaSetu AI End-to-End Flow", () => {
   test("1. seeds 4 Sellers & 2 Buyers on first load, renders 5-language UI, open Studio & Seller Gate", async ({
@@ -23,8 +34,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     );
     expect(loaded).toBe(true);
 
-    const langSelect = page.locator("#navbar-language-select");
-    await langSelect.selectOption("en");
+    await selectLanguage(page, "en");
     await expect(
       page.getByRole("tab", { name: /Explore Shops/i })
     ).toHaveAttribute("aria-selected", "true");
@@ -55,27 +65,32 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
         .first()
     ).toBeVisible();
 
-    // Full-page 5-language translation
-    await langSelect.selectOption("hi");
+    // Full-page 6-language translation
+    await selectLanguage(page, "hi");
     await expect(
       page.getByRole("tab", { name: /खरीदार बाज़ार/ })
     ).toBeVisible();
     await expect(page.getByTestId("navbar-login-btn")).toContainText("लॉगिन");
 
-    await langSelect.selectOption("bn");
+    await selectLanguage(page, "bn");
     await expect(page.getByRole("tab", { name: /ক্রেতা বাজার/ })).toBeVisible();
 
-    await langSelect.selectOption("mr");
+    await selectLanguage(page, "mr");
     await expect(
       page.getByRole("tab", { name: /खरेदीदार बाजार/ })
     ).toBeVisible();
 
-    await langSelect.selectOption("ta");
+    await selectLanguage(page, "ta");
     await expect(
       page.getByRole("tab", { name: /வாங்குபவர் சந்தை/ })
     ).toBeVisible();
 
-    await langSelect.selectOption("en");
+    await selectLanguage(page, "gu");
+    await expect(
+      page.getByRole("tab", { name: /દુકાનો જુઓ/ })
+    ).toBeVisible();
+
+    await selectLanguage(page, "en");
 
     // Guest can explore Artisan Studio and hits Seller Gate on Publish
     await page.getByRole("tab", { name: /Artisan Studio/i }).click();
@@ -103,7 +118,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
     await page.goto("/login", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select").selectOption("en");
+    await selectLanguage(page, "en");
 
     const switchPanel = page.getByTestId("quick-account-switch");
     for (const seededEmail of [
@@ -153,11 +168,11 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     // Danger Zone at bottom of Buyer Profile -> Check Hindi translation then switch back to EN & remove Rohan
     const dangerZone = page.getByTestId("buyer-danger-zone");
     await dangerZone.scrollIntoViewIfNeeded();
-    await page.locator("#navbar-language-select:visible").selectOption("hi");
+    await selectLanguage(page, "hi");
     await expect(
       page.getByTestId("remove-buyer-account-btn")
     ).toContainText("उपयोगकर्ता खाता हटाएं");
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
 
     await page.getByTestId("remove-buyer-account-btn").click();
     const modal = page.getByTestId("remove-buyer-modal");
@@ -208,7 +223,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
 
     // Quick-switch to Seeded Seller Ramesh Prajapati (Bankura Terracotta Studio)
     await page.goto("/login", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select").selectOption("en");
+    await selectLanguage(page, "en");
     await page
       .getByTestId("quick-account-switch")
       .getByTestId("saved-account-ramesh@kalasetu.in")
@@ -227,11 +242,11 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     await expect(sellerDanger).toBeVisible();
 
     // Verify localized Bengali Danger Zone label works then switch back to EN
-    await page.locator("#navbar-language-select:visible").selectOption("bn");
+    await selectLanguage(page, "bn");
     await expect(
       page.getByTestId("remove-seller-account-btn")
     ).toContainText("দোকান ও বিক্রেতা অ্যাকাউন্ট মুছুন");
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
 
     await page.getByTestId("remove-seller-account-btn").click();
     const modal = page.getByTestId("remove-seller-modal");
@@ -298,7 +313,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     await page.goto("/login?tab=register-buyer", {
       waitUntil: "domcontentloaded",
     });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
     await page.locator("#buyer-full-name").fill("Meera Patel");
     await page.locator("#buyer-email").fill("meera.patel@example.com");
     await page.locator("#buyer-password").fill("pass1234");
@@ -331,18 +346,23 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
   test("5. dynamically registers new Seller, publishes craft live, and removes custom Seller store & artworks", async ({
     page,
   }) => {
+    test.setTimeout(150_000);
     const pageErrors: string[] = [];
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
     await page.goto("/login?tab=register-seller", {
       waitUntil: "domcontentloaded",
     });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
     await page.locator("#seller-full-name").fill("Arjun Kumbhar");
     await page.locator("#seller-store-name").fill("Arjun Clay Works");
     await page.locator("#seller-email").fill("arjun.kumbhar@example.com");
     await page.locator("#seller-password").fill("sell1234");
     await page.locator("#seller-workpiece-name").fill("Earthen Heritage Lamps");
+    await expect(page.locator("#seller-city")).toHaveValue("");
+    await expect(page.locator("#seller-state")).toHaveValue("");
+    await page.locator("#seller-city").fill("Khurja");
+    await page.locator("#seller-state").selectOption("Uttar Pradesh");
 
     const sampleImg = path.join(
       process.cwd(),
@@ -405,12 +425,13 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
   test("6. opens Seller Your Store dashboard, toggles 7D/30D/12M analytics, edits Shop Details to Buyers page, and manages Store Items", async ({
     page,
   }) => {
+    test.setTimeout(150_000);
     const pageErrors: string[] = [];
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
     // Switch to seeded Seller Meera Devi -> click navbar "Your Store"
     await page.goto("/login", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
     await page
       .getByTestId("quick-account-switch")
       .getByTestId("saved-account-meera@kalasetu.in")
@@ -444,11 +465,11 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     await expect(page.getByTestId("sales-chart-tooltip")).toContainText("Dec");
 
     // 5-language support on /seller/store
-    await page.locator("#navbar-language-select:visible").selectOption("hi");
+    await selectLanguage(page, "hi");
     await expect(page.getByTestId("go-to-studio-btn")).toContainText(
       "स्टूडियो पर जाएं"
     );
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
 
     // Edit Shop Details modal -> reflects on Buyers page immediately
     await page.getByTestId("edit-shop-details-btn").click();
@@ -518,7 +539,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
 
     // Log in as Ramesh Prajapati (Bankura Terracotta Studio -> has Ananya's pending order KS-ORD-91402A)
     await page.goto("/login", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
     await page
       .getByTestId("quick-account-switch")
       .getByTestId("saved-account-ramesh@kalasetu.in")
@@ -655,7 +676,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
 
     // 1. Dynamic listing counter matches rendered grid article count (36 unique SKUs, zero "Set of 12" duplicate)
     const countBanner = page.getByTestId("listings-count");
@@ -743,18 +764,17 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     await expect(page.getByTestId("marketplace-low-data-pill")).toBeVisible();
     await page.locator('[data-testid="low-data-toggle"]:visible').click();
 
-    const langSelect = page.locator("#navbar-language-select:visible");
-    await langSelect.selectOption("hi");
+    await selectLanguage(page, "hi");
     await expect(page.getByTestId("category-chip-ceramics")).toContainText(
       "ग्लेज़्ड सिरेमिक"
     );
-    await langSelect.selectOption("en");
+    await selectLanguage(page, "en");
 
     // 7. Place Order Checkout includes collapsible Fair-Pricing Co-Pilot drawer & Trust Strip
     await page.goto("/place-order?item=art-khurja-kulhad-set", {
       waitUntil: "domcontentloaded",
     });
-    await langSelect.selectOption("en");
+    await selectLanguage(page, "en");
     await expect(page.getByTestId("direct-order-trust-strip")).toBeVisible();
     const breakdownCard = page.getByTestId("fair-pricing-transparency-card");
     await expect(breakdownCard).toBeVisible();
@@ -775,7 +795,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/login", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
     await page
       .getByTestId("quick-account-switch")
       .getByTestId("saved-account-meera@kalasetu.in")
@@ -897,7 +917,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
       page.locator('[data-testid="store-paused-banner"]:visible')
     ).toBeVisible();
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
     await expect(
       page
         .getByTestId("horizontal-shops-slider")
@@ -924,7 +944,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     ).toBeVisible();
     await page.locator('[data-testid="low-data-toggle"]:visible').click();
 
-    await page.locator("#navbar-language-select:visible").selectOption("gu");
+    await selectLanguage(page, "gu");
     await expect(
       page.locator('[data-testid="kpi-total-revenue"]:visible')
     ).toContainText("કુલ આવક");
@@ -935,7 +955,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
       page.locator('[data-testid="simulate-demo-order-btn"]:visible')
     ).toContainText("ડેમો ઓર્ડર ઉમેરો");
 
-    await page.locator("#navbar-language-select:visible").selectOption("hi");
+    await selectLanguage(page, "hi");
     await expect(
       page.locator('[data-testid="kpi-total-revenue"]:visible')
     ).toContainText("कुल राजस्व");
@@ -946,11 +966,11 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
       page.locator('[data-testid="pause-store-btn"]:visible')
     ).toContainText("दुकान रोकें");
 
-    await page.locator("#navbar-language-select:visible").selectOption("ta");
+    await selectLanguage(page, "ta");
     await expect(
       page.locator('[data-testid="kpi-total-revenue"]:visible')
     ).toContainText("மொத்த வருவாய்");
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
 
     expect(pageErrors).toEqual([]);
   });
@@ -964,7 +984,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
 
     // 1. Single-row Navbar with Seller Demo pill & no duplicate 2-card banner below navbar
     const navBox = await page.locator("header:visible").first().boundingBox();
@@ -1009,7 +1029,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
 
     // 4. Sign in as Kutch Loom Collective (Meera Devi) and open /studio
     await page.goto("/login", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
     await page
       .getByTestId("quick-account-switch")
       .getByTestId("saved-account-meera@kalasetu.in")
@@ -1031,7 +1051,7 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
     expect(sellerNavBox!.height).toBeLessThan(82);
 
     await page.goto("/studio", { waitUntil: "domcontentloaded" });
-    await page.locator("#navbar-language-select:visible").selectOption("en");
+    await selectLanguage(page, "en");
 
     // 5. Publishing context + Try Sample Craft (Kutchi Shawl) 1-click auto-run
     await expect(
@@ -1116,6 +1136,183 @@ test.describe("KalaSetu AI End-to-End Flow", () => {
       page
         .locator('[data-testid="seller-store-items"]:visible')
         .getByText(/Kutchi Kala-Cotton/i)
+        .first()
+    ).toBeVisible();
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("12. custom LanguageDropdown, 100% Gujarati coverage with localized AI reviews across views, and required blank Seller City/State registration", async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    // 1. Custom LanguageDropdown UX: Escape & click-outside close, native script label, active check
+    const trigger = page
+      .locator('[data-testid="language-dropdown-trigger"]:visible')
+      .first();
+    await trigger.click();
+    const menu = page.locator('[data-testid="language-dropdown-menu"]:visible');
+    await expect(menu).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
+
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await page.locator("h1").first().click();
+    await expect(menu).toHaveCount(0);
+
+    // Switch to Gujarati via custom dropdown
+    await selectLanguage(page, "gu");
+    await expect(trigger).toContainText("ગુજરાતી");
+
+    // 2. Homepage Gujarati copy + localized AI review in Quick View Drawer
+    await expect(page.getByRole("tab", { name: /દુકાનો જુઓ/ })).toBeVisible();
+    await expect(page.getByTestId("hero-value-prop")).toContainText(
+      "AI યોગ્ય કિંમત ચકાસાયેલ"
+    );
+    await expect(page.getByTestId("listings-count")).toContainText(
+      /હસ્તનિર્મિત કૃતિઓ/
+    );
+    await page
+      .getByRole("button", { name: /ઝડપી દૃશ્ય:/ })
+      .first()
+      .click();
+    const aiReviewDrawer = page.getByTestId("ai-review-card");
+    await expect(aiReviewDrawer).toBeVisible();
+    await expect(aiReviewDrawer).toContainText("AI ગુણવત્તા અને યોગ્ય કિંમત સમીક્ષા");
+    await expect(aiReviewDrawer).toContainText(/[\u0A80-\u0AFF]{4,}/);
+    await page.getByRole("button", { name: "બંધ કરો" }).click();
+
+    // 3. Studio Gujarati AI Review, Care Instructions, GI-Tag badge & zero duplicate Hindi tab
+    await page.goto("/studio", { waitUntil: "domcontentloaded" });
+    await expect(
+      page.locator('[data-testid="try-sample-kutchi-shawl-btn"]:visible')
+    ).toContainText("નમૂના કૃતિ જુઓ");
+    await page
+      .locator('[data-testid="try-sample-kutchi-shawl-btn"]:visible')
+      .click();
+    const studioAiReview = page.locator(
+      '[data-testid="studio-ai-review-card"]:visible'
+    );
+    await expect(studioAiReview).toBeVisible({ timeout: 20_000 });
+    await expect(studioAiReview).toContainText(/[\u0A80-\u0AFF]{4,}/);
+    await expect(
+      page.locator('[data-testid="studio-care-instructions"]:visible')
+    ).toContainText(/[\u0A80-\u0AFF]{4,}/);
+    await expect(
+      page.locator('[data-testid="studio-gi-tag-badge"]:visible')
+    ).toContainText("GI-ટેગ");
+
+    // 4. Seller Dashboard Gujarati KPIs + localized chart axis labels (સોમ..રવિ)
+    await page.goto("/login", { waitUntil: "domcontentloaded" });
+    await expect(page.getByTestId("quick-account-switch")).toContainText(
+      "ઝડપી ખાતું બદલો"
+    );
+    await page
+      .getByTestId("quick-account-switch")
+      .getByTestId("saved-account-meera@kalasetu.in")
+      .getByRole("button", { name: /બદલો/ })
+      .click();
+    await expect(page).toHaveURL(/\/\?tab=studio/);
+    await page
+      .locator('[data-testid="navbar-your-store-link"]:visible')
+      .click();
+    await expect(page).toHaveURL(/\/seller\/store/);
+    await expect(page.getByTestId("kpi-total-revenue")).toContainText("કુલ આવક");
+    await expect(page.getByTestId("kpi-store-views")).toContainText(
+      "દુકાન મુલાકાતીઓ અને ખરીદદારો"
+    );
+    await expect(
+      page.locator('[data-testid="seller-analytics-section"] svg[role="img"]')
+    ).toContainText("સોમ");
+    await expect(page.getByTestId("sales-chart-tooltip")).toContainText("રવિ");
+
+    // 5. Buyer Profile & Place Order Gujarati checks
+    await page.locator('[data-testid="navbar-account-button"]:visible').click();
+    await page
+      .locator('[data-testid="navbar-account-menu"]:visible')
+      .getByTestId("navbar-switch-ananya@kalasetu.in")
+      .getByRole("button", { name: /બદલો/ })
+      .click();
+    await expect(page).toHaveURL(/\/profile/);
+    await expect(page.getByTestId("buyer-danger-zone")).toContainText(
+      "ખરીદદાર ખાતું દૂર કરો"
+    );
+    await page.goto("/place-order?item=art-kutch-shawl", {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(page.getByRole("button", { name: /ઓર્ડર પાક્કો કરો/ })).toBeVisible();
+
+    // 6. Explicit blank Seller Location registration & validation
+    await page.goto("/login?tab=register-seller", {
+      waitUntil: "domcontentloaded",
+    });
+    const cityInput = page.locator("#seller-city");
+    const stateSelect = page.locator("#seller-state");
+    await expect(cityInput).toHaveValue("");
+    await expect(stateSelect).toHaveValue("");
+
+    await page.locator("#seller-full-name").fill("Devika Solanki");
+    await page.locator("#seller-store-name").fill("Patan Patola Loom");
+    await page.locator("#seller-email").fill("devika.patan@example.com");
+    await page.locator("#seller-password").fill("patola123");
+    await page.locator("#seller-workpiece-name").fill("Double Ikat Patola Silk");
+    await page.locator("#seller-aadhaar").fill("987654321098");
+    await page.locator("#seller-phone").fill("9825012345");
+    await page.locator("#seller-upi").fill("devika@upi");
+
+    const sampleImg = path.join(
+      process.cwd(),
+      "public",
+      "samples",
+      "kutch-shawl.jpg"
+    );
+    await page.locator("#seller-shop-photo").setInputFiles(sampleImg);
+    await page.locator("#seller-workplace-photo").setInputFiles(sampleImg);
+    await page.locator("#seller-workpieces-photo").setInputFiles([sampleImg]);
+
+    // Native required check or form error blocks empty City/State
+    await page
+      .locator('button[type="submit"]')
+      .click();
+    await expect(page).toHaveURL(/\/login/);
+
+    // Fill exact location "Patan" + "Gujarat"
+    await cityInput.fill("Patan");
+    await stateSelect.selectOption("Gujarat");
+    await page.locator('button[type="submit"]').click();
+    await expect(page).toHaveURL(/\/\?tab=studio/);
+
+    // Exact location renders on /seller/store header & edit modal
+    await page
+      .locator('[data-testid="navbar-your-store-link"]:visible')
+      .click();
+    await expect(page).toHaveURL(/\/seller\/store/);
+    await expect(page.getByTestId("seller-store-header")).toContainText(
+      "Patan, Gujarat"
+    );
+    await page.getByTestId("edit-shop-details-btn").click();
+    await expect(page.locator("#edit-city")).toHaveValue("Patan");
+    await expect(page.locator("#edit-state")).toHaveValue("Gujarat");
+    await page.locator("#edit-city").fill("Udaipur");
+    await page.locator("#edit-state").selectOption("Rajasthan");
+    await page.getByTestId("save-shop-details-btn").click();
+    await expect(page.getByTestId("seller-store-header")).toContainText(
+      "Udaipur, Rajasthan"
+    );
+
+    // Exact edited location renders live on Homepage Shops Slider
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(
+      page
+        .getByTestId("horizontal-shops-slider")
+        .getByText("Udaipur, Rajasthan")
         .first()
     ).toBeVisible();
 

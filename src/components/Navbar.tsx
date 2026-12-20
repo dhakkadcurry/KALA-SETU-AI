@@ -8,7 +8,6 @@ import {
   ArrowRightLeft,
   ChevronDown,
   Cpu,
-  Globe2,
   LogIn,
   LogOut,
   Moon,
@@ -21,6 +20,7 @@ import {
   Wand2,
   X,
 } from "lucide-react";
+import LanguageDropdown from "./LanguageDropdown";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   logoutActiveUser,
@@ -31,11 +31,7 @@ import {
   useSellerProfile,
 } from "@/lib/authStore";
 import { useLowDataMode, useThemeMode } from "@/lib/preferences";
-import {
-  AppTab,
-  SUPPORTED_LANGUAGES,
-  SupportedLanguage,
-} from "@/lib/types";
+import { AppTab } from "@/lib/types";
 
 interface NavbarProps {
   activeTab?: AppTab;
@@ -49,7 +45,7 @@ export default function Navbar({
   shopsCount,
 }: NavbarProps) {
   const router = useRouter();
-  const { language, setLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   const [lowDataMode, setLowDataMode] = useLowDataMode();
   const [themeMode, setThemeMode] = useThemeMode();
   const buyer = useBuyerProfile();
@@ -532,31 +528,8 @@ export default function Navbar({
             )}
           </button>
 
-          {/* Persistent 6-Language Selector */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e2c48d]/30 bg-[#1c1a18]/90 px-2.5 min-h-[36px]">
-            <Globe2 className="h-3.5 w-3.5 text-[#f08046] shrink-0" />
-            <label htmlFor="navbar-language-select" className="sr-only">
-              {t.nav.languageLabel}
-            </label>
-            <select
-              id="navbar-language-select"
-              value={language}
-              onChange={(e) =>
-                setLanguage(e.target.value as SupportedLanguage)
-              }
-              className="max-w-[122px] bg-transparent text-xs font-semibold text-[#e2c48d] focus:outline-none cursor-pointer"
-            >
-              {SUPPORTED_LANGUAGES.map((lang) => (
-                <option
-                  key={lang.code}
-                  value={lang.code}
-                  className="bg-[#1c1a18] text-[#faf7f2]"
-                >
-                  {lang.nativeLabel} ({lang.label})
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Custom Glassmorphic 6-Language Dropdown */}
+          <LanguageDropdown />
         </div>
       </div>
     </header>
